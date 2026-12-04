@@ -1,4 +1,4 @@
-import { useEffect, useState, Suspense } from "react"
+import { useEffect, useMemo, useState, Suspense } from "react"
 import { useGLTF } from "@react-three/drei"
 import { GLB_MATCH, MODEL_URL } from "./config"
 
@@ -20,8 +20,23 @@ function PlaceholderSofa({ fabric, colour, wood }) {
 
 function GlbSofa({ modelUrl, fabric, colour, wood }) {
   const { scene } = useGLTF(modelUrl)
+
+  // Clone scene + materials so multiple Canvases (Hero, ScrollStory, Configurator)
+  // on the same page do not steal the cached Object3D from each other.
+  const cloned = useMemo(() => {
+    const copy = scene.clone(true)
+    copy.traverse((o) => {
+      if (o.isMesh && o.material) {
+        o.material = Array.isArray(o.material)
+          ? o.material.map((m) => m.clone())
+          : o.material.clone()
+      }
+    })
+    return copy
+  }, [scene])
+
   useEffect(() => {
-    scene.traverse((o) => {
+    cloned.traverse((o) => {
       if (o.isLight) {
         o.intensity = 0
         return
@@ -41,8 +56,9 @@ function GlbSofa({ modelUrl, fabric, colour, wood }) {
         }
       })
     })
-  }, [scene, fabric, colour, wood])
-  return <primitive object={scene} scale={1.35} position={[0, 0, 0]} />
+  }, [cloned, fabric, colour, wood])
+
+  return <primitive object={cloned} scale={1.35} position={[0, 0, 0]} />
 }
 
 // Checks if a real model exists; otherwise shows the labelled placeholder.
