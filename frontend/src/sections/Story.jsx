@@ -108,6 +108,7 @@ export default function Story() {
                 src={slide.src}
                 alt={slide.alt}
                 loading={idx === 0 ? "eager" : "lazy"}
+                decoding="async"
                 className={
                   "absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-in-out " +
                   (idx === slideIdx

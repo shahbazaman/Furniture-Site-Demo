@@ -39,6 +39,7 @@ export default function Lookbook() {
               src={item.img}
               alt={item.label}
               loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
             <span className="absolute inset-0 bg-gradient-to-b from-charcoal/40 via-transparent to-transparent" />

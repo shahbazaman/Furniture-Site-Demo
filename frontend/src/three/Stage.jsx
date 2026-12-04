@@ -1,12 +1,37 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { Environment, Lightformer, ContactShadows, OrbitControls, Html } from "@react-three/drei"
-import { Component, useRef, Suspense } from "react"
+import { Component, Suspense, useEffect, useRef, useState } from "react"
 import * as THREE from "three"
 import Sofa from "./Sofa"
 import { scrollState } from "./store"
 import { FABRICS, COLOURS, WOODS, MODEL_URL } from "./config"
 
 const mobile = () => typeof window !== "undefined" && window.innerWidth < 768
+
+function useCanvasState(ref, { eager = false, rootMargin = "500px 0px" } = {}) {
+  const [state, setState] = useState({ activated: eager, inView: eager })
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setState({ activated: true, inView: true })
+      return
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setState((prev) => ({
+            activated: prev.activated || entry.isIntersecting,
+            inView: entry.isIntersecting,
+          }))
+        })
+      },
+      { rootMargin }
+    )
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [ref, rootMargin])
+  return state
+}
 
 class CanvasErrorBoundary extends Component {
   constructor(props) {
@@ -253,34 +278,48 @@ export function ScrollStage({
   colourId = null,
   woodId = null,
 }) {
+  const wrapRef = useRef()
+  const { activated, inView } = useCanvasState(wrapRef, { eager: k === "hero" })
   const fabric = fabricId ? FABRICS.find((f) => f.id === fabricId) || FABRICS[0] : null
   const colour = colourId ? (COLOURS.find((c) => c.id === colourId) || COLOURS[0]).hex : null
   const wood = woodId ? (WOODS.find((w) => w.id === woodId) || WOODS[0]).hex : null
   return (
-    <Canvas
-      shadows={!mobile()}
-      dpr={mobile() ? [1, 1.25] : [1, 1.75]}
-      camera={{ position: [0, 1.65, 6.6], fov: 35 }}
-      gl={{ antialias: !mobile() }}
-    >
-      <ambientLight intensity={0.65} />
-      <directionalLight position={[4, 6, 4]} intensity={1.8} castShadow />
-      <directionalLight position={[-4, 3, -2]} intensity={0.5} color="#C6AE91" />
-      <CanvasErrorBoundary>
-        <Suspense fallback={null}>
-          <StudioEnvironment />
-        </Suspense>
-      </CanvasErrorBoundary>
-      <CanvasErrorBoundary>
-        <Suspense fallback={null}>
-          <ScrollRig k={k} showCallouts={callouts}>
-            <Sofa modelUrl={modelUrl} fabric={fabric} colour={colour} wood={wood} />
-          </ScrollRig>
-        </Suspense>
-      </CanvasErrorBoundary>
-      {room && <Room />}
-      <ContactShadows position={[0, 0.01, 0]} opacity={0.45} scale={10} blur={2.4} far={3} />
-    </Canvas>
+    <div ref={wrapRef} className="w-full h-full">
+      {activated && (
+        <Canvas
+          frameloop={inView ? "always" : "never"}
+          shadows={!mobile()}
+          dpr={mobile() ? [1, 1.25] : [1, 1.5]}
+          camera={{ position: [0, 1.65, 6.6], fov: 35 }}
+          gl={{ antialias: !mobile(), powerPreference: "high-performance" }}
+        >
+          <ambientLight intensity={0.65} />
+          <directionalLight position={[4, 6, 4]} intensity={1.8} castShadow />
+          <directionalLight position={[-4, 3, -2]} intensity={0.5} color="#C6AE91" />
+          <CanvasErrorBoundary>
+            <Suspense fallback={null}>
+              <StudioEnvironment />
+            </Suspense>
+          </CanvasErrorBoundary>
+          <CanvasErrorBoundary>
+            <Suspense fallback={null}>
+              <ScrollRig k={k} showCallouts={callouts}>
+                <Sofa modelUrl={modelUrl} fabric={fabric} colour={colour} wood={wood} />
+              </ScrollRig>
+            </Suspense>
+          </CanvasErrorBoundary>
+          {room && <Room />}
+          <ContactShadows
+            position={[0, 0.01, 0]}
+            opacity={0.45}
+            scale={10}
+            blur={2.4}
+            far={3}
+            resolution={256}
+          />
+        </Canvas>
+      )}
+    </div>
   )
 }
 
@@ -317,34 +356,58 @@ export function ConfigStage({
   woodId,
   view,
 }) {
+  const wrapRef = useRef()
+  const { activated, inView } = useCanvasState(wrapRef)
   const resolvedFabric = fabric || FABRICS.find((f) => f.id === fabricId) || FABRICS[0]
   const resolvedColour = colour || (COLOURS.find((c) => c.id === colourId) || COLOURS[0]).hex
   const resolvedWood = wood || (WOODS.find((w) => w.id === woodId) || WOODS[0]).hex
 
   return (
-    <Canvas shadows={!mobile()} dpr={[1, 1.5]} camera={{ position: [3.4, 1.85, 5.2], fov: 35 }}>
-      <ambientLight intensity={0.7} />
-      <directionalLight position={[4, 6, 4]} intensity={1.7} castShadow />
-      <directionalLight position={[-4, 3, -2]} intensity={0.5} color="#C6AE91" />
-      <CanvasErrorBoundary>
-        <Suspense fallback={null}>
-          <StudioEnvironment />
-        </Suspense>
-      </CanvasErrorBoundary>
-      <CanvasErrorBoundary>
-        <Suspense fallback={null}>
-          <Sofa modelUrl={modelUrl} fabric={resolvedFabric} colour={resolvedColour} wood={resolvedWood} />
-        </Suspense>
-      </CanvasErrorBoundary>
-      <ContactShadows position={[0, 0.01, 0]} opacity={0.45} scale={10} blur={2.4} far={3} />
-      <OrbitControls
-        enablePan={false}
-        minDistance={2.8}
-        maxDistance={9}
-        maxPolarAngle={Math.PI / 2.05}
-        target={[0, 0.55, 0]}
-      />
-      <CamMove view={view} />
-    </Canvas>
+    <div ref={wrapRef} className="w-full h-full">
+      {activated && (
+        <Canvas
+          frameloop={inView ? "always" : "never"}
+          shadows={!mobile()}
+          dpr={[1, 1.5]}
+          camera={{ position: [3.4, 1.85, 5.2], fov: 35 }}
+        >
+          <ambientLight intensity={0.7} />
+          <directionalLight position={[4, 6, 4]} intensity={1.7} castShadow />
+          <directionalLight position={[-4, 3, -2]} intensity={0.5} color="#C6AE91" />
+          <CanvasErrorBoundary>
+            <Suspense fallback={null}>
+              <StudioEnvironment />
+            </Suspense>
+          </CanvasErrorBoundary>
+          <CanvasErrorBoundary>
+            <Suspense fallback={null}>
+              <Sofa
+                modelUrl={modelUrl}
+                fabric={resolvedFabric}
+                colour={resolvedColour}
+                wood={resolvedWood}
+              />
+            </Suspense>
+          </CanvasErrorBoundary>
+          <ContactShadows
+            position={[0, 0.01, 0]}
+            opacity={0.45}
+            scale={10}
+            blur={2.4}
+            far={3}
+            resolution={256}
+            frames={1}
+          />
+          <OrbitControls
+            enablePan={false}
+            minDistance={2.8}
+            maxDistance={9}
+            maxPolarAngle={Math.PI / 2.05}
+            target={[0, 0.55, 0]}
+          />
+          <CamMove view={view} />
+        </Canvas>
+      )}
+    </div>
   )
 }

@@ -152,6 +152,8 @@ export default function Craft() {
                 <img
                   src={plate.img}
                   alt={plate.label}
+                  loading="lazy"
+                  decoding="async"
                   className="craft-parallax-img w-full h-full object-cover opacity-90 will-change-transform"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-charcoal/50 via-transparent to-transparent pointer-events-none" />
