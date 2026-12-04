@@ -23,7 +23,7 @@ export const WOODS = [
 ]
 // Material-name matchers for GLB models.
 export const GLB_MATCH = {
-  upholstery: /fabric|upholster|cushion|velvet|leather|cloth/i,
-  wood: /wood|leg|frame|feet|foot/i,
+  upholstery: /fabric|upholster|cushion|velvet|leather|cloth|sofa|couch|pillow/i,
+  wood: /wood|leg|frame|feet|foot|bois/i,
 }
 export const MODEL_URL = "/models/GlamVelvetSofa.glb"

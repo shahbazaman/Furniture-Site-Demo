@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, Suspense } from "react"
 import { useGLTF } from "@react-three/drei"
+import * as THREE from "three"
 import { GLB_MATCH, MODEL_URL } from "./config"
 
 // PLACEHOLDER sofa built from primitives. Used when no GLB exists at modelUrl.
@@ -21,29 +22,44 @@ function PlaceholderSofa({ fabric, colour, wood }) {
 function GlbSofa({ modelUrl, fabric, colour, wood }) {
   const { scene } = useGLTF(modelUrl)
 
-  // Clone scene + materials so multiple Canvases (Hero, ScrollStory, Configurator)
-  // on the same page do not steal the cached Object3D from each other.
+  // Clone scene + materials and normalize bounding box so any GLB fits the stage cleanly.
   const cloned = useMemo(() => {
     const copy = scene.clone(true)
     copy.traverse((o) => {
+      if (o.isLight) {
+        o.intensity = 0
+        o.visible = false
+        return
+      }
       if (o.isMesh && o.material) {
+        o.castShadow = true
+        o.receiveShadow = true
         o.material = Array.isArray(o.material)
           ? o.material.map((m) => m.clone())
           : o.material.clone()
       }
     })
+
+    copy.updateMatrixWorld(true)
+    const box = new THREE.Box3().setFromObject(copy)
+    const size = new THREE.Vector3()
+    const center = new THREE.Vector3()
+    box.getSize(size)
+    box.getCenter(center)
+
+    const maxDim = Math.max(size.x, size.y, size.z)
+    if (maxDim > 0 && Number.isFinite(maxDim)) {
+      const scale = 2.85 / maxDim
+      copy.scale.setScalar(scale)
+      copy.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale)
+    }
     return copy
   }, [scene])
 
   useEffect(() => {
+    if (!fabric && !colour && !wood) return
     cloned.traverse((o) => {
-      if (o.isLight) {
-        o.intensity = 0
-        return
-      }
       if (!o.isMesh) return
-      o.castShadow = true
-      o.receiveShadow = true
       const mats = Array.isArray(o.material) ? o.material : [o.material]
       mats.forEach((m) => {
         if (!m?.color) return
@@ -58,7 +74,7 @@ function GlbSofa({ modelUrl, fabric, colour, wood }) {
     })
   }, [cloned, fabric, colour, wood])
 
-  return <primitive object={cloned} scale={1.35} position={[0, 0, 0]} />
+  return <primitive object={cloned} />
 }
 
 // Checks if a real model exists; otherwise shows the labelled placeholder.
