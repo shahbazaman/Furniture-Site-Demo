@@ -1,0 +1,12 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html{scroll-behavior:smooth;background:#F7F3ED}
+body{margin:0;font-family:Inter,sans-serif;color:#24211F;background:#F7F3ED;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif;font-weight:300}
+.eyebrow{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase}
+.btn{display:inline-block;padding:1rem 2rem;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;border:1px solid currentColor;transition:all .4s;cursor:pointer}
+.btn-solid{background:#603637;color:#F7F3ED;border-color:#603637}.btn-solid:hover{background:#452528}
+.btn-line:hover{background:#24211F;color:#F7F3ED}
+.ph{background:linear-gradient(135deg,#EAE2D6,#C6AE91);position:relative}
+.ph::after{content:"PLACEHOLDER IMAGE";position:absolute;bottom:.6rem;left:.8rem;font-size:.55rem;letter-spacing:.2em;color:#452528;opacity:.7}
+:focus-visible{outline:2px solid #C6AE91;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
