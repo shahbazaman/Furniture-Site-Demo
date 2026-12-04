@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
-import { Environment, Lightformer, ContactShadows, OrbitControls } from "@react-three/drei"
+import { Environment, Lightformer, ContactShadows, OrbitControls, Html } from "@react-three/drei"
 import { Component, useRef, Suspense } from "react"
 import * as THREE from "three"
 import Sofa from "./Sofa"
@@ -63,9 +63,88 @@ function StudioEnvironment() {
   )
 }
 
-function ScrollRig({ k, children }) {
+const STORY_CALLOUTS = [
+  {
+    id: "cushion",
+    part: "Cushion",
+    material: "Leather Fabric",
+    pos: [0.0, 1.08, 0.1],
+    range: [0.14, 0.39],
+    side: "right",
+  },
+  {
+    id: "shell",
+    part: "Shell",
+    material: "Molded Timber",
+    pos: [-0.56, 0.92, -0.05],
+    range: [0.36, 0.61],
+    side: "left",
+  },
+  {
+    id: "leg",
+    part: "Legs & Base",
+    material: "Brushed Steel",
+    pos: [-0.26, 0.18, -0.26],
+    range: [0.58, 0.83],
+    side: "right",
+  },
+]
+
+function StoryHotspot({ part, material, pos, range, side }) {
+  const cardRef = useRef()
+  const [start, end] = range
+
+  useFrame(() => {
+    const el = cardRef.current
+    if (!el) return
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (reduced) {
+      el.style.opacity = "1"
+      el.style.transform = "translate3d(0, 0, 0) scale(1)"
+      return
+    }
+    const p = scrollState.story || 0
+    const fadeIn = THREE.MathUtils.smoothstep(p, start, start + 0.05)
+    const fadeOut = 1 - THREE.MathUtils.smoothstep(p, end - 0.05, end)
+    const alpha = Math.max(0, Math.min(1, fadeIn * fadeOut))
+    el.style.opacity = alpha.toFixed(3)
+    el.style.transform = `translate3d(0, ${(1 - alpha) * 8}px, 0) scale(${0.9 + alpha * 0.1})`
+  })
+
+  const isLeft = side === "left"
+
+  return (
+    <Html position={pos} center zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
+      <div
+        ref={cardRef}
+        style={{ opacity: 0 }}
+        className={
+          "flex items-center select-none transition-none " +
+          (isLeft ? "flex-row-reverse -translate-x-1/2" : "translate-x-1/2")
+        }
+      >
+        <span className="relative flex h-3.5 w-3.5 shrink-0 items-center justify-center">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-burgundy opacity-45" />
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-burgundy ring-2 ring-ivory" />
+        </span>
+        <span className="h-px w-7 sm:w-12 bg-burgundy/80 shrink-0" />
+        <div className="bg-ivory/95 backdrop-blur-md border border-champagne px-3 py-1.5 sm:px-3.5 sm:py-2 shadow-lg whitespace-nowrap">
+          <p className="text-[9px] tracking-[0.22em] uppercase text-walnut leading-none">{part}</p>
+          <p className="serif text-base sm:text-lg text-charcoal leading-tight mt-0.5">
+            {material}
+          </p>
+        </div>
+      </div>
+    </Html>
+  )
+}
+
+function ScrollRig({ k, showCallouts = false, children }) {
   const g = useRef()
   const mouse = useRef({ x: 0, y: 0 })
+  const lookTarget = useRef(new THREE.Vector3(0, 0.55, 0))
   const { camera, size } = useThree()
 
   useFrame((s, dt) => {
@@ -78,10 +157,12 @@ function ScrollRig({ k, children }) {
     const isTablet = size.width >= 640 && size.width < 1024
     const aspect = size.width / Math.max(1, size.height)
 
-    // Keep wide models framed cleanly on portrait/tablet screens and shifted right on desktop hero.
     const startX = k === "hero" ? (isWide ? 1.35 : isTablet ? 0.55 : 0) : 0
     const targetX = THREE.MathUtils.lerp(startX, 0, Math.min(1, p * 1.6))
-    const targetY = k === "hero" && !isWide ? THREE.MathUtils.lerp(isTablet ? -0.65 : -0.5, 0, Math.min(1, p * 1.5)) : 0
+    const targetY =
+      k === "hero" && !isWide
+        ? THREE.MathUtils.lerp(isTablet ? -0.65 : -0.5, 0, Math.min(1, p * 1.5))
+        : 0
 
     const reduced =
       typeof window !== "undefined" &&
@@ -90,29 +171,58 @@ function ScrollRig({ k, children }) {
 
     g.current.position.x += (targetX - g.current.position.x) * Math.min(1, dt * 4)
     g.current.position.y += (targetY - g.current.position.y) * Math.min(1, dt * 4)
-    g.current.rotation.y = -0.45 + idleYaw + p * Math.PI * 1.4 + mouse.current.x * 0.22
+    g.current.rotation.y =
+      (k === "story" ? -0.35 : -0.45) + idleYaw + p * Math.PI * 1.35 + mouse.current.x * 0.18
     g.current.rotation.x = mouse.current.y * 0.04
 
-    const baseZ = THREE.MathUtils.lerp(
-      k === "hero" ? 6.6 : 7.5,
-      k === "hero" ? 4.8 : 3.6,
-      Math.min(1, p * 1.4)
-    )
     const aspectBoost = aspect < 1 ? 1 / Math.max(0.62, aspect) : 1
-    const z = baseZ * aspectBoost
-    const y = THREE.MathUtils.lerp(1.65, k === "hero" ? 1.3 : 1.05, p)
+    let desiredZ
+    let desiredY
+    let desiredLookY = k === "hero" && !isWide ? 0.35 : 0.55
 
-    camera.position.z += (z - camera.position.z) * Math.min(1, dt * 4)
-    camera.position.y += (y - camera.position.y) * Math.min(1, dt * 4)
-    camera.lookAt(0, k === "hero" && !isWide ? 0.35 : 0.55, 0)
+    if (k === "story") {
+      // Choreography: Overview -> Cushion (Leather) -> Shell (Wood) -> Steel Leg -> Full Room
+      const legFocus =
+        THREE.MathUtils.smoothstep(p, 0.54, 0.64) *
+        (1 - THREE.MathUtils.smoothstep(p, 0.78, 0.88))
+      const cushionFocus =
+        THREE.MathUtils.smoothstep(p, 0.12, 0.22) *
+        (1 - THREE.MathUtils.smoothstep(p, 0.36, 0.46))
+
+      desiredZ = THREE.MathUtils.lerp(6.4, 3.85, Math.min(1, p * 2.2))
+      desiredZ = THREE.MathUtils.lerp(desiredZ, 5.1, THREE.MathUtils.smoothstep(p, 0.8, 0.96))
+      desiredZ -= legFocus * 0.55
+      desiredZ *= aspectBoost
+
+      desiredY = THREE.MathUtils.lerp(1.55, 1.15, Math.min(1, p * 1.5))
+      desiredY = THREE.MathUtils.lerp(desiredY, 0.65, legFocus)
+      desiredY = THREE.MathUtils.lerp(desiredY, 1.35, THREE.MathUtils.smoothstep(p, 0.82, 0.98))
+
+      desiredLookY = 0.72 + cushionFocus * 0.16 - legFocus * 0.48
+    } else {
+      const baseZ = THREE.MathUtils.lerp(6.6, 4.8, Math.min(1, p * 1.4))
+      desiredZ = baseZ * aspectBoost
+      desiredY = THREE.MathUtils.lerp(1.65, 1.3, p)
+    }
+
+    camera.position.z += (desiredZ - camera.position.z) * Math.min(1, dt * 4.5)
+    camera.position.y += (desiredY - camera.position.y) * Math.min(1, dt * 4.5)
+    lookTarget.current.y += (desiredLookY - lookTarget.current.y) * Math.min(1, dt * 4.5)
+    camera.lookAt(lookTarget.current)
   })
-  return <group ref={g}>{children}</group>
+
+  return (
+    <group ref={g}>
+      {children}
+      {showCallouts && STORY_CALLOUTS.map((c) => <StoryHotspot key={c.id} {...c} />)}
+    </group>
+  )
 }
 
 function Room() {
   const mats = useRef([])
   useFrame(() => {
-    const o = THREE.MathUtils.smoothstep(scrollState.story, 0.6, 0.9)
+    const o = THREE.MathUtils.smoothstep(scrollState.story, 0.76, 0.96)
     mats.current.forEach((m) => m && (m.opacity = o))
   })
   const mk = (i) => (m) => (mats.current[i] = m)
@@ -137,6 +247,7 @@ function Room() {
 export function ScrollStage({
   k = "hero",
   room = false,
+  callouts = false,
   modelUrl = MODEL_URL,
   fabricId = null,
   colourId = null,
@@ -162,7 +273,7 @@ export function ScrollStage({
       </CanvasErrorBoundary>
       <CanvasErrorBoundary>
         <Suspense fallback={null}>
-          <ScrollRig k={k}>
+          <ScrollRig k={k} showCallouts={callouts}>
             <Sofa modelUrl={modelUrl} fabric={fabric} colour={colour} wood={wood} />
           </ScrollRig>
         </Suspense>
