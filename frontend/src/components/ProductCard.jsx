@@ -8,9 +8,16 @@ export default function ProductCard({ product }) {
   const wished = has(product._id)
   const priceLabel = formatPrice(product.price)
   const imageUrl = Array.isArray(product.images) && product.images.length > 0 ? product.images[0] : ""
+  const targetUrl = !product.sample && product.slug ? `/products/${product.slug}` : null
 
-  return (
-    <article className="group">
+  const handleWishlist = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    toggle(product._id)
+  }
+
+  const inner = (
+    <>
       <div className="ph aspect-[3/4] overflow-hidden relative">
         {imageUrl && (
           <img
@@ -24,8 +31,8 @@ export default function ProductCard({ product }) {
           type="button"
           aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
           aria-pressed={wished}
-          onClick={() => toggle(product._id)}
-          className="absolute top-3 right-3 z-10 p-1.5 bg-ivory/80 backdrop-blur-sm rounded-full text-charcoal hover:text-burgundy transition"
+          onClick={handleWishlist}
+          className="absolute top-3 right-3 z-10 p-2 bg-ivory/85 backdrop-blur-sm rounded-full text-charcoal hover:text-burgundy transition"
         >
           <Heart size={16} fill={wished ? "#603637" : "none"} />
         </button>
@@ -33,17 +40,25 @@ export default function ProductCard({ product }) {
       <p className="eyebrow text-warm mt-4">
         {product.category?.name || (typeof product.category === "string" ? product.category : "Collection")}
       </p>
-      <h3 className="text-2xl mt-1">{product.name}</h3>
-      {product.description && <p className="text-sm text-warm mt-1 line-clamp-2">{product.description}</p>}
-      {priceLabel && <p className="mt-2 text-sm text-charcoal">{priceLabel}</p>}
-      {!product.sample && product.slug && (
-        <Link
-          to={`/products/${product.slug}`}
-          className="eyebrow text-burgundy mt-3 inline-block hover:underline"
-        >
-          View details
-        </Link>
+      <h3 className="text-xl sm:text-2xl mt-1 group-hover:text-burgundy transition-colors">
+        {product.name}
+      </h3>
+      {product.description && (
+        <p className="text-sm text-warm mt-1 line-clamp-2">{product.description}</p>
       )}
-    </article>
+      {priceLabel && <p className="mt-2 text-sm text-charcoal">{priceLabel}</p>}
+    </>
   )
+
+  if (targetUrl) {
+    return (
+      <article className="group">
+        <Link to={targetUrl} className="block focus-visible:outline-none">
+          {inner}
+        </Link>
+      </article>
+    )
+  }
+
+  return <article className="group">{inner}</article>
 }

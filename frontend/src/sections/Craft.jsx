@@ -14,8 +14,8 @@ export default function Craft() {
   const body = settings?.craftsmanship?.body
 
   return (
-    <section id="craft" className="px-6 md:px-12 py-24 bg-deep text-ivory">
-      <h2 className="text-4xl md:text-6xl uppercase">{title}</h2>
+    <section id="craft" className="relative z-20 px-5 sm:px-8 md:px-12 py-16 md:py-24 bg-deep text-ivory">
+      <h2 className="text-3xl sm:text-4xl md:text-6xl uppercase">{title}</h2>
       {subtitle && <p className="eyebrow text-champagne mt-3">{subtitle}</p>}
       {body && <p className="mt-5 max-w-2xl text-sm text-ivory/80 leading-relaxed">{body}</p>}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">

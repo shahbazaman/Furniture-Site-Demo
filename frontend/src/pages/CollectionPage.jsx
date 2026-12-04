@@ -90,10 +90,10 @@ export default function CollectionPage() {
         description={currentCategory?.description || "Explore curated RUVARI furniture collections."}
       />
       <Nav />
-      <main className="pt-28 pb-24 px-6 md:px-12 min-h-screen bg-ivory">
+      <main className="pt-24 sm:pt-28 pb-20 sm:pb-24 px-5 sm:px-8 md:px-12 min-h-screen bg-ivory">
         <div className="max-w-7xl mx-auto">
           <p className="eyebrow text-walnut">Collection</p>
-          <h1 className="text-4xl md:text-6xl mt-2">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl mt-2">
             {currentCategory?.name || "All Pieces"}
           </h1>
           {currentCategory?.description && (
@@ -129,13 +129,13 @@ export default function CollectionPage() {
               ))}
             </div>
 
-            <form onSubmit={applySearch} className="flex items-center gap-2">
+            <form onSubmit={applySearch} className="flex items-center gap-2 w-full sm:w-auto">
               <input
                 type="search"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search pieces…"
-                className="bg-transparent border border-champagne px-3 py-1.5 text-sm outline-none focus:border-burgundy"
+                className="flex-1 sm:w-56 bg-transparent border border-champagne px-3 py-1.5 text-sm outline-none focus:border-burgundy"
               />
               <button type="submit" className="btn btn-solid !py-1.5 !px-4">
                 Filter

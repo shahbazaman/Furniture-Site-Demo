@@ -74,22 +74,37 @@ function ScrollRig({ k, children }) {
     mouse.current.x += (s.pointer.x - mouse.current.x) * 0.05
     mouse.current.y += (s.pointer.y - mouse.current.y) * 0.05
 
-    const isWide = size.width >= 768
-    const startX = k === "hero" && isWide ? 1.35 : 0
-    const targetX = THREE.MathUtils.lerp(startX, 0, Math.min(1, p * 1.6))
+    const isWide = size.width >= 1024
+    const isTablet = size.width >= 640 && size.width < 1024
+    const aspect = size.width / Math.max(1, size.height)
 
-    const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    // Keep wide models framed cleanly on portrait/tablet screens and shifted right on desktop hero.
+    const startX = k === "hero" ? (isWide ? 1.35 : isTablet ? 0.55 : 0) : 0
+    const targetX = THREE.MathUtils.lerp(startX, 0, Math.min(1, p * 1.6))
+    const targetY = k === "hero" && !isWide ? THREE.MathUtils.lerp(isTablet ? -0.65 : -0.5, 0, Math.min(1, p * 1.5)) : 0
+
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const idleYaw = !reduced && p < 0.05 ? Math.sin(s.clock.elapsedTime * 0.5) * 0.08 : 0
 
     g.current.position.x += (targetX - g.current.position.x) * Math.min(1, dt * 4)
+    g.current.position.y += (targetY - g.current.position.y) * Math.min(1, dt * 4)
     g.current.rotation.y = -0.45 + idleYaw + p * Math.PI * 1.4 + mouse.current.x * 0.22
     g.current.rotation.x = mouse.current.y * 0.04
 
-    const z = THREE.MathUtils.lerp(k === "hero" ? 6.6 : 7.5, k === "hero" ? 4.8 : 3.6, Math.min(1, p * 1.4))
+    const baseZ = THREE.MathUtils.lerp(
+      k === "hero" ? 6.6 : 7.5,
+      k === "hero" ? 4.8 : 3.6,
+      Math.min(1, p * 1.4)
+    )
+    const aspectBoost = aspect < 1 ? 1 / Math.max(0.62, aspect) : 1
+    const z = baseZ * aspectBoost
     const y = THREE.MathUtils.lerp(1.65, k === "hero" ? 1.3 : 1.05, p)
+
     camera.position.z += (z - camera.position.z) * Math.min(1, dt * 4)
     camera.position.y += (y - camera.position.y) * Math.min(1, dt * 4)
-    camera.lookAt(0, 0.55, 0)
+    camera.lookAt(0, k === "hero" && !isWide ? 0.35 : 0.55, 0)
   })
   return <group ref={g}>{children}</group>
 }
@@ -123,13 +138,13 @@ export function ScrollStage({
   k = "hero",
   room = false,
   modelUrl = MODEL_URL,
-  fabricId = "velvet",
-  colourId = "burgundy",
-  woodId = "walnut",
+  fabricId = null,
+  colourId = null,
+  woodId = null,
 }) {
-  const fabric = FABRICS.find((f) => f.id === fabricId) || FABRICS[0]
-  const colour = (COLOURS.find((c) => c.id === colourId) || COLOURS[0]).hex
-  const wood = (WOODS.find((w) => w.id === woodId) || WOODS[0]).hex
+  const fabric = fabricId ? FABRICS.find((f) => f.id === fabricId) || FABRICS[0] : null
+  const colour = colourId ? (COLOURS.find((c) => c.id === colourId) || COLOURS[0]).hex : null
+  const wood = woodId ? (WOODS.find((w) => w.id === woodId) || WOODS[0]).hex : null
   return (
     <Canvas
       shadows={!mobile()}

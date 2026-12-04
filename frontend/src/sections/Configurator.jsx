@@ -112,10 +112,10 @@ export default function Configurator() {
   )
 
   return (
-    <section id="configurator" className="px-6 md:px-12 py-24 bg-cream">
+    <section id="configurator" className="relative z-20 px-5 sm:px-8 md:px-12 py-16 md:py-24 bg-cream">
       <p className="eyebrow text-walnut">Configurator</p>
-      <div className="flex flex-wrap items-baseline justify-between gap-4 mt-2 mb-10">
-        <h2 className="text-4xl md:text-6xl">{title}</h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-4 mt-2 mb-8 md:mb-10">
+        <h2 className="text-3xl sm:text-4xl md:text-6xl">{title}</h2>
         {product?.slug && (
           <Link to={`/products/${product.slug}`} className="eyebrow text-burgundy hover:underline">
             View full product page
@@ -123,9 +123,9 @@ export default function Configurator() {
         )}
       </div>
 
-      <div className="grid lg:grid-cols-5 gap-10">
+      <div className="grid lg:grid-cols-5 gap-8 lg:gap-10">
         <div className="lg:col-span-3">
-          <div className="relative h-[55vh] lg:h-[70vh] bg-ivory">
+          <div className="relative h-[44vh] sm:h-[55vh] lg:h-[70vh] bg-ivory">
             {canWebGL() ? (
               <Suspense fallback={<p className="p-6 text-sm">Loading 3D…</p>}>
                 <ConfigStage
@@ -145,7 +145,7 @@ export default function Configurator() {
               </span>
             )}
           </div>
-          <div className="flex gap-3 mt-4 text-xs">
+          <div className="flex flex-wrap gap-2 sm:gap-3 mt-4 text-xs">
             {["front", "side", "rear", "reset"].map((n) => (
               <button
                 key={n}

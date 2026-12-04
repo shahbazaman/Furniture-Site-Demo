@@ -1,6 +1,6 @@
 @tailwind base; @tailwind components; @tailwind utilities;
 html{scroll-behavior:smooth;background:#F7F3ED}
-body{margin:0;font-family:Inter,sans-serif;color:#24211F;background:#F7F3ED;overflow-x:hidden}
+body{margin:0;font-family:Inter,sans-serif;color:#24211F;background:#F7F3ED;overflow-x:clip}
 h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif;font-weight:300}
 .eyebrow{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase}
 .btn{display:inline-block;padding:1rem 2rem;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;border:1px solid currentColor;transition:all .4s;cursor:pointer}

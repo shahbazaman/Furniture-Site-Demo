@@ -149,7 +149,7 @@ export default function ProductPage() {
         jsonLd={jsonLd}
       />
       <Nav />
-      <main className="pt-28 pb-24 px-6 md:px-12 min-h-screen bg-ivory">
+      <main className="pt-24 sm:pt-28 pb-20 sm:pb-24 px-5 sm:px-8 md:px-12 min-h-screen bg-ivory">
         <div className="max-w-7xl mx-auto">
           <nav aria-label="Breadcrumb" className="eyebrow text-warm mb-8 flex flex-wrap gap-2">
             <Link to="/" className="hover:text-charcoal">Home</Link>

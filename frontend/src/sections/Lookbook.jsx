@@ -23,9 +23,9 @@ const LOOKBOOK_ITEMS = [
 
 export default function Lookbook() {
   return (
-    <section className="px-6 md:px-12 py-24">
+    <section className="relative z-20 bg-ivory px-5 sm:px-8 md:px-12 py-16 md:py-24">
       <p className="eyebrow text-walnut">Lookbook</p>
-      <h2 className="text-4xl md:text-6xl mt-2 mb-10">Interior inspiration</h2>
+      <h2 className="text-3xl sm:text-4xl md:text-6xl mt-2 mb-8 md:mb-10">Interior inspiration</h2>
       <div className="grid md:grid-cols-6 gap-5">
         {LOOKBOOK_ITEMS.map((item, i) => (
           <div

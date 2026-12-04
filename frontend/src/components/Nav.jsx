@@ -27,6 +27,11 @@ export default function Nav() {
   const solid = !isHome || scrolled
 
   useEffect(() => {
+    setOpen(false)
+    setSearchOpen(false)
+  }, [location.pathname, location.hash])
+
+  useEffect(() => {
     const f = () => setScrolled(window.scrollY > 80)
     f()
     window.addEventListener("scroll", f, { passive: true })
@@ -58,11 +63,11 @@ export default function Nav() {
         (solid ? "bg-burgundy/95 backdrop-blur" : "bg-transparent")
       }
     >
-      <nav aria-label="Main" className="flex items-center justify-between px-6 md:px-12 h-20">
+      <nav aria-label="Main" className="flex items-center justify-between px-5 sm:px-8 md:px-12 h-16 sm:h-20">
         <Link to="/" onClick={(e) => handleNavClick(e, "/#home")}>
           <Logo light={solid} />
         </Link>
-        <ul className={"hidden md:flex gap-10 eyebrow " + ink}>
+        <ul className={"hidden lg:flex gap-8 xl:gap-10 eyebrow " + ink}>
           {links.map(([l, h]) => (
             <li key={l}>
               <Link to={h} onClick={(e) => handleNavClick(e, h)} className="hover:opacity-60 transition">
@@ -98,7 +103,7 @@ export default function Nav() {
           </Link>
           <button
             type="button"
-            className="md:hidden"
+            className="lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen(!open)}
@@ -111,7 +116,7 @@ export default function Nav() {
       {searchOpen && (
         <form
           onSubmit={handleSearch}
-          className="bg-ivory text-charcoal border-b border-champagne px-6 md:px-12 py-3 flex items-center gap-3"
+          className="bg-ivory text-charcoal border-b border-champagne px-5 sm:px-8 md:px-12 py-3 flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3"
         >
           <Search size={16} className="text-warm shrink-0" />
           <input
@@ -119,8 +124,8 @@ export default function Nav() {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search pieces by name, SKU, or description…"
-            className="flex-1 bg-transparent outline-none text-sm py-1"
+            placeholder="Search pieces…"
+            className="flex-1 min-w-[140px] bg-transparent outline-none text-sm py-1"
           />
           <button type="submit" className="btn btn-solid !py-2 !px-4">
             Search
@@ -137,7 +142,7 @@ export default function Nav() {
       )}
 
       {open && (
-        <ul className="md:hidden bg-burgundy text-ivory px-6 pb-8 space-y-5 eyebrow">
+        <ul className="lg:hidden bg-burgundy text-ivory px-5 sm:px-8 pb-8 pt-2 space-y-4 eyebrow">
           {links.map(([l, h]) => (
             <li key={l}>
               <Link to={h} onClick={(e) => handleNavClick(e, h)}>

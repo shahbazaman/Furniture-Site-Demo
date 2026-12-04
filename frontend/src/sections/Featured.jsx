@@ -43,11 +43,11 @@ export default function Featured() {
   }, [])
 
   return (
-    <section id="featured" className="px-6 md:px-12 py-24">
-      <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+    <section id="featured" className="relative z-20 bg-ivory px-5 sm:px-8 md:px-12 py-16 md:py-24">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-8 md:mb-10">
         <div>
           <p className="eyebrow text-walnut">Featured</p>
-          <h2 className="text-4xl md:text-6xl mt-2">Selected pieces</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-6xl mt-2">Selected pieces</h2>
         </div>
         <Link to="/collections/all" className="eyebrow text-burgundy hover:underline">
           View all pieces

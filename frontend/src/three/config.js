@@ -27,3 +27,37 @@ export const GLB_MATCH = {
   wood: /wood|leg|frame|feet|foot|bois/i,
 }
 export const MODEL_URL = "/models/GlamVelvetSofa.glb"
+
+// Distinct showcase models cycled on the Hero section on every page refresh.
+export const HERO_MODELS = [
+  "/models/SheenWoodLeatherSofa.glb",
+  "/models/Sofa_01_1k.glb",
+  "/models/living-room-sofa.glb",
+  "/models/modern-leather-sofa.glb",
+  "/models/SheenChair.glb",
+  "/models/ChairDamaskPurplegold.glb",
+  "/models/arm-chair-furniture.glb",
+  "/models/furniture_couch.glb",
+  "/models/table_and_chairs.glb",
+  "/models/lounge_furniture.glb",
+  "/models/office_furniture.glb",
+  "/models/furniture_set_sofa_and_2_armchairs.glb",
+  "/models/chair.glb",
+  "/models/table.glb",
+]
+
+export function pickRandomHeroModel() {
+  if (typeof window === "undefined" || HERO_MODELS.length === 0) return HERO_MODELS[0]
+  try {
+    const key = "ruvari_hero_model_idx"
+    const prev = parseInt(window.sessionStorage.getItem(key) ?? "-1", 10)
+    let next = Math.floor(Math.random() * HERO_MODELS.length)
+    if (HERO_MODELS.length > 1 && next === prev) {
+      next = (next + 1 + Math.floor(Math.random() * (HERO_MODELS.length - 1))) % HERO_MODELS.length
+    }
+    window.sessionStorage.setItem(key, String(next))
+    return HERO_MODELS[next]
+  } catch {
+    return HERO_MODELS[Math.floor(Math.random() * HERO_MODELS.length)]
+  }
+}

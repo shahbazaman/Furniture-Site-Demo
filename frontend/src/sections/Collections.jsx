@@ -38,9 +38,9 @@ export default function Collections() {
   }, [])
 
   return (
-    <section id="collections" className="px-6 md:px-12 py-24 bg-cream">
+    <section id="collections" className="relative z-20 bg-cream px-5 sm:px-8 md:px-12 py-16 md:py-24">
       <p className="eyebrow text-walnut">Signature Collections</p>
-      <h2 className="text-4xl md:text-6xl mt-3 mb-12">Spaces, composed.</h2>
+      <h2 className="text-3xl sm:text-4xl md:text-6xl mt-3 mb-8 md:mb-12">Spaces, composed.</h2>
       <div className="grid md:grid-cols-12 gap-5">
         {items.map((c, idx) => (
           <Link

@@ -1,5 +1,6 @@
+import { useState } from "react"
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom"
-import { LogOut, ExternalLink } from "lucide-react"
+import { LogOut, ExternalLink, Menu, X } from "lucide-react"
 import { useAuth } from "../../context/AuthContext"
 
 const NAV_ITEMS = [
@@ -15,6 +16,7 @@ const NAV_ITEMS = [
 export default function AdminLayout() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const handleLogout = () => {
     logout()
@@ -25,16 +27,32 @@ export default function AdminLayout() {
     <div className="min-h-screen bg-ivory text-charcoal flex flex-col md:flex-row">
       <aside className="w-full md:w-64 bg-burgundy text-ivory flex flex-col justify-between shrink-0">
         <div>
-          <div className="px-6 py-6 border-b border-ivory/15">
-            <p className="serif text-2xl tracking-[0.3em]">RUVARI</p>
-            <p className="eyebrow text-champagne mt-1">Admin Atelier</p>
+          <div className="px-5 sm:px-6 py-4 md:py-6 border-b border-ivory/15 flex items-center justify-between">
+            <div>
+              <p className="serif text-xl md:text-2xl tracking-[0.3em]">RUVARI</p>
+              <p className="eyebrow text-champagne mt-1">Admin Atelier</p>
+            </div>
+            <button
+              type="button"
+              className="md:hidden p-1 text-ivory"
+              aria-label={menuOpen ? "Close admin menu" : "Open admin menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
-          <nav aria-label="Admin navigation" className="p-4 space-y-1">
+
+          <nav
+            aria-label="Admin navigation"
+            className={`${menuOpen ? "block" : "hidden"} md:block p-4 space-y-1`}
+          >
             {NAV_ITEMS.map(([label, to, end]) => (
               <NavLink
                 key={to}
                 to={to}
                 end={end}
+                onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
                   "block px-4 py-2.5 text-xs uppercase tracking-[0.2em] transition " +
                   (isActive
@@ -48,7 +66,9 @@ export default function AdminLayout() {
           </nav>
         </div>
 
-        <div className="p-5 border-t border-ivory/15 space-y-3 text-xs">
+        <div
+          className={`${menuOpen ? "block" : "hidden"} md:block p-5 border-t border-ivory/15 space-y-3 text-xs`}
+        >
           {user && (
             <div className="text-ivory/75">
               <p className="font-medium text-ivory">{user.name}</p>
@@ -75,7 +95,7 @@ export default function AdminLayout() {
         </div>
       </aside>
 
-      <main className="flex-1 p-6 md:p-10 overflow-x-hidden">
+      <main className="flex-1 p-5 sm:p-6 md:p-10 overflow-x-hidden">
         <div className="max-w-6xl mx-auto">
           <Outlet />
         </div>

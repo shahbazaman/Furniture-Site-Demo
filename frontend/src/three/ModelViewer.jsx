@@ -12,7 +12,7 @@ export default function ModelViewer({
   modelUrl,
   fallbackImage,
   productName,
-  heightClass = "h-[55vh] lg:h-[68vh]",
+  heightClass = "h-[44vh] sm:h-[55vh] lg:h-[68vh]",
 }) {
   const [view, setView] = useState(null)
   const [isPlaceholder, setIsPlaceholder] = useState(false)

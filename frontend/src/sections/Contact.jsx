@@ -66,9 +66,9 @@ export default function Contact() {
     "w-full bg-transparent border-b border-ivory/40 py-3 outline-none focus:border-ivory placeholder:text-ivory/50"
 
   return (
-    <section id="contact" className="px-6 md:px-12 py-24 bg-burgundy text-ivory grid md:grid-cols-2 gap-14">
+    <section id="contact" className="relative z-20 px-5 sm:px-8 md:px-12 py-16 md:py-24 bg-burgundy text-ivory grid md:grid-cols-2 gap-10 md:gap-14">
       <div>
-        <h2 className="text-4xl md:text-6xl">{heading}</h2>
+        <h2 className="text-3xl sm:text-4xl md:text-6xl">{heading}</h2>
         <p className="mt-6 text-ivory/80 max-w-md">{subheading}</p>
 
         {hasContactInfo ? (

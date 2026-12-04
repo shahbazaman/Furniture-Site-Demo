@@ -19,7 +19,7 @@ export default function Footer() {
   ].filter(([, url]) => Boolean(url && String(url).trim()))
 
   return (
-    <footer className="bg-burgundy text-ivory px-6 md:px-12 pt-20 pb-10">
+    <footer className="relative z-20 bg-burgundy text-ivory px-5 sm:px-8 md:px-12 pt-16 md:pt-20 pb-10">
       <div className="grid md:grid-cols-4 gap-12">
         <div className="md:col-span-2">
           <Logo />
