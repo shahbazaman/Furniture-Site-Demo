@@ -53,9 +53,11 @@ app.use((req, res, next) => {
 app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"))
 app.use(express.json({ limit: "1mb" }))
 
-app.get("/api/health", (req, res) => {
-  res.json({ ok: true, service: "naume-api" })
-})
+for (const prefix of ["/api", ""]) {
+  app.get(`${prefix}/health`, (req, res) => {
+    res.json({ ok: true, service: "naume-api" })
+  })
+}
 
 app.use(async (req, res, next) => {
   try {
@@ -66,13 +68,15 @@ app.use(async (req, res, next) => {
   }
 })
 
-app.use("/api/auth", authRoutes)
-app.use("/api/products", productRoutes)
-app.use("/api/categories", categoryRoutes)
-app.use("/api/enquiries", enquiryRoutes)
-app.use("/api/orders", orderRoutes)
-app.use("/api/testimonials", testimonialRoutes)
-app.use("/api/settings", settingsRoutes)
+for (const prefix of ["/api", ""]) {
+  app.use(`${prefix}/auth`, authRoutes)
+  app.use(`${prefix}/products`, productRoutes)
+  app.use(`${prefix}/categories`, categoryRoutes)
+  app.use(`${prefix}/enquiries`, enquiryRoutes)
+  app.use(`${prefix}/orders`, orderRoutes)
+  app.use(`${prefix}/testimonials`, testimonialRoutes)
+  app.use(`${prefix}/settings`, settingsRoutes)
+}
 
 app.use(notFound)
 app.use(errorHandler)

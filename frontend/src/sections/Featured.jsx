@@ -4,13 +4,40 @@ import { productService } from "../services/productService"
 import ProductCard from "../components/ProductCard"
 
 // PLACEHOLDER products shown only if the backend is unreachable. Real catalogue comes from MongoDB (/api/products).
-const SAMPLE = ["Signature Sofa", "Lounge Chair", "Dining Table", "Wardrobe"].map((n, i) => ({
-  _id: "s" + i,
-  name: n,
-  category: "Sample",
-  description: "Sample entry — replaced by database products.",
-  sample: true,
-}))
+const SAMPLE = [
+  {
+    _id: "s0",
+    name: "NAUME Signature Sofa",
+    category: "Sample",
+    description: "Sample entry — replaced by database products.",
+    images: ["/images/products/naume-signature-sofa/1.jpg"],
+    sample: true,
+  },
+  {
+    _id: "s1",
+    name: "Mid-Century Lounge Chair",
+    category: "Sample",
+    description: "Sample entry — replaced by database products.",
+    images: ["/images/products/mid-century-lounge-chair/1.jpg"],
+    sample: true,
+  },
+  {
+    _id: "s2",
+    name: "Dining Table & Chairs Set",
+    category: "Sample",
+    description: "Sample entry — replaced by database products.",
+    images: ["/images/products/dining-table-and-chairs-set/1.jpg"],
+    sample: true,
+  },
+  {
+    _id: "s3",
+    name: "Heritage Wood & Leather Sofa",
+    category: "Sample",
+    description: "Sample entry — replaced by database products.",
+    images: ["/images/products/heritage-wood-leather-sofa/1.jpg"],
+    sample: true,
+  },
+]
 
 export default function Featured() {
   const [items, setItems] = useState(null)

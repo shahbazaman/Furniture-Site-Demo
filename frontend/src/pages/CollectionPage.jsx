@@ -59,8 +59,14 @@ export default function CollectionPage() {
         setCurrentCategory(cat)
         setProducts(data.products || [])
       })
-      .catch(() => {
-        if (active) setError("Unable to load pieces right now. Please try again.")
+      .catch((err) => {
+        if (!active) return
+        const detail = err?.response?.data?.message || err?.message
+        setError(
+          detail
+            ? `Unable to load pieces right now (${detail}).`
+            : "Unable to load pieces right now. Please try again."
+        )
       })
       .finally(() => {
         if (active) setLoading(false)
