@@ -22,9 +22,10 @@
   - Added `public/robots.txt` and `public/sitemap.xml`.
 
 ## NOT DONE / PLACEHOLDERS TO REPLACE
-- Replace placeholder primitive sofa / sample `GlamVelvetSofa.glb` with official product GLB files (named with upholstery/wood materials matching `three/config.js`) and set `modelUrl` per product in `/admin`.
-- Replace placeholder logo (`/public/logo.svg`) and `.ph` gradient image slots via URLs in `/admin` (`SiteSettings` logo URL, product `images`, category `coverImage`).
-- Swap `Environment preset="apartment"` CDN HDR for a local `/environments/showroom.hdr` if desired.
+- Replace sample `GlamVelvetSofa.glb` with official product GLB files as needed (named with upholstery/wood materials matching `three/config.js`) and set `modelUrl` per product in `/admin`.
+- Replace placeholder logo (`/public/logo.svg`) via URL in `/admin/settings` (`logoUrl`).
+- Note on `frontend/public/textures/*.blend.zip`: Blender `.blend.zip` archives are source files and cannot be loaded directly by Three.js; export PBR textures as `.jpg`/`.png`/`.webp` or embed them inside `.glb` models.
+- Note on `frontend/public/environments/*.exr`: 4K `.exr` files (~22–25 MB each) are present; the app currently uses the lightweight `Environment preset="apartment"` for fast web loading.
 - Populate real showroom address, phone, WhatsApp number, email, business hours, social links, and product prices in `/admin/settings` and `/admin/products`.
 - Optional: Razorpay client modal integration on `/checkout` if enabling `checkoutEnabled` with live `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET`.
 

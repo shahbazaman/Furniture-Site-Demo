@@ -9,12 +9,36 @@ import { SiteSettings } from "../models/SiteSettings.js"
 import { slugify } from "../utils/slugify.js"
 
 const CATEGORIES = [
-  { name: "Living Room", description: "Architectural seating and centrepieces for living spaces." },
-  { name: "Bedroom", description: "Restful forms crafted in solid timber and tactile upholstery." },
-  { name: "Dining Room", description: "Tables and chairs proportioned for gathering." },
-  { name: "Office Furniture", description: "Composed workspaces built with enduring materials." },
-  { name: "Sofas & Lounge Chairs", description: "Upholstered silhouettes tailored to order." },
-  { name: "Custom Furniture", description: "Bespoke dimensions, timbers, and upholstery to commission." },
+  {
+    name: "Living Room",
+    description: "Architectural seating and centrepieces for living spaces.",
+    coverImage: "/images/jean-philippe-delberghe-FWDHciBr55Q-unsplash.jpg",
+  },
+  {
+    name: "Bedroom",
+    description: "Restful forms crafted in solid timber and tactile upholstery.",
+    coverImage: "/images/urban-vintage-jWK-1PJMFeM-unsplash.jpg",
+  },
+  {
+    name: "Dining Room",
+    description: "Tables and chairs proportioned for gathering.",
+    coverImage: "/images/jonathan-borba-YdomJdFdbDo-unsplash.jpg",
+  },
+  {
+    name: "Office Furniture",
+    description: "Composed workspaces built with enduring materials.",
+    coverImage: "/images/scopic-ltd-NLlWwR4d3qU-unsplash.jpg",
+  },
+  {
+    name: "Sofas & Lounge Chairs",
+    description: "Upholstered silhouettes tailored to order.",
+    coverImage: "/images/ambo-ampeng-KEGGJPKxcSc-unsplash.jpg",
+  },
+  {
+    name: "Custom Furniture",
+    description: "Bespoke dimensions, timbers, and upholstery to commission.",
+    coverImage: "/images/hadi-yazdi-aznaveh-FoTZazW3WxY-unsplash.jpg",
+  },
 ]
 
 const SIGNATURE_SOFA = {
@@ -22,8 +46,11 @@ const SIGNATURE_SOFA = {
   slug: "ruvari-signature-sofa",
   description: "Signature tailored sofa. Dimensions, price, and lead time available on enquiry.",
   price: null,
-  images: [],
-  modelUrl: "/models/sofa.glb",
+  images: [
+    "/images/ambo-ampeng-KEGGJPKxcSc-unsplash.jpg",
+    "/images/hadi-yazdi-aznaveh-FoTZazW3WxY-unsplash.jpg",
+  ],
+  modelUrl: "/models/GlamVelvetSofa.glb",
   materials: [
     { id: "linen", label: "Premium Linen", rough: 0.92, metal: 0 },
     { id: "velvet", label: "Velvet", rough: 0.65, metal: 0 },
@@ -85,6 +112,7 @@ export async function seedDatabase() {
         name: item.name,
         slug,
         description: item.description,
+        coverImage: item.coverImage || "",
         active: true,
       },
       { upsert: true, new: true, setDefaultsOnInsert: true }

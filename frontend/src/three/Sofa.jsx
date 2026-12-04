@@ -2,7 +2,7 @@ import { useEffect, useState, Suspense } from "react"
 import { useGLTF } from "@react-three/drei"
 import { GLB_MATCH, MODEL_URL } from "./config"
 
-// PLACEHOLDER sofa built from primitives. Used until a real GLB exists at modelUrl.
+// PLACEHOLDER sofa built from primitives. Used when no GLB exists at modelUrl.
 function PlaceholderSofa({ fabric, colour, wood }) {
   const up = { color: colour || "#603637", roughness: fabric?.rough ?? 0.75, metalness: fabric?.metal ?? 0 }
   const w = { color: wood || "#6F4B32", roughness: 0.55 }
@@ -22,20 +22,27 @@ function GlbSofa({ modelUrl, fabric, colour, wood }) {
   const { scene } = useGLTF(modelUrl)
   useEffect(() => {
     scene.traverse((o) => {
+      if (o.isLight) {
+        o.intensity = 0
+        return
+      }
       if (!o.isMesh) return
       o.castShadow = true
-      const m = o.material
-      if (!m?.color) return
-      if (GLB_MATCH.wood.test(m.name) && wood) {
-        m.color.set(wood)
-      } else if (GLB_MATCH.upholstery.test(m.name)) {
-        if (colour) m.color.set(colour)
-        if (fabric?.rough !== undefined) m.roughness = fabric.rough
-        if (fabric?.metal !== undefined) m.metalness = fabric.metal
-      }
+      o.receiveShadow = true
+      const mats = Array.isArray(o.material) ? o.material : [o.material]
+      mats.forEach((m) => {
+        if (!m?.color) return
+        if (GLB_MATCH.wood.test(m.name) && wood) {
+          m.color.set(wood)
+        } else if (GLB_MATCH.upholstery.test(m.name)) {
+          if (colour) m.color.set(colour)
+          if (fabric?.rough !== undefined) m.roughness = fabric.rough
+          if (fabric?.metal !== undefined) m.metalness = fabric.metal
+        }
+      })
     })
   }, [scene, fabric, colour, wood])
-  return <primitive object={scene} />
+  return <primitive object={scene} scale={1.35} position={[0, 0, 0]} />
 }
 
 // Checks if a real model exists; otherwise shows the labelled placeholder.

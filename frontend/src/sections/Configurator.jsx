@@ -2,6 +2,7 @@ import { useEffect, useState, lazy, Suspense } from "react"
 import { Link } from "react-router-dom"
 import { FABRICS, COLOURS, WOODS, MODEL_URL } from "../three/config"
 import { canWebGL } from "../three/store"
+import { usingPlaceholder } from "../three/Sofa"
 import { setEnquiry } from "../context/enquiry"
 import { productService } from "../services/productService"
 import { useSettings } from "../context/SettingsContext"
@@ -16,6 +17,7 @@ export default function Configurator() {
   const [colourId, setC] = useState("burgundy")
   const [woodId, setW] = useState("walnut")
   const [view, setV] = useState(null)
+  const [isPlaceholder, setIsPlaceholder] = useState(false)
   const { settings } = useSettings()
 
   useEffect(() => {
@@ -52,6 +54,16 @@ export default function Configurator() {
   const modelUrl = product?.modelUrl || MODEL_URL
   const title = product?.name || "RUVARI Signature Sofa"
   const priceLabel = formatPrice(product?.price)
+
+  useEffect(() => {
+    let active = true
+    usingPlaceholder(modelUrl).then((res) => {
+      if (active) setIsPlaceholder(res)
+    })
+    return () => {
+      active = false
+    }
+  }, [modelUrl])
 
   const enquire = () => {
     setEnquiry(
@@ -127,9 +139,11 @@ export default function Configurator() {
             ) : (
               <div className="ph w-full h-full" />
             )}
-            <span className="absolute top-3 left-3 text-[10px] eyebrow bg-champagne text-deep px-2 py-1">
-              Preview model — placeholder, not final product
-            </span>
+            {isPlaceholder && (
+              <span className="absolute top-3 left-3 text-[10px] eyebrow bg-champagne text-deep px-2 py-1">
+                Preview model — placeholder, not final product
+              </span>
+            )}
           </div>
           <div className="flex gap-3 mt-4 text-xs">
             {["front", "side", "rear", "reset"].map((n) => (

@@ -3,12 +3,12 @@ import { Link } from "react-router-dom"
 import { categoryService } from "../services/categoryService"
 
 const FALLBACK_CATEGORIES = [
-  { name: "Living Room", slug: "living-room", span: "md:col-span-7" },
-  { name: "Bedroom", slug: "bedroom", span: "md:col-span-5" },
-  { name: "Dining Room", slug: "dining-room", span: "md:col-span-5" },
-  { name: "Office Furniture", slug: "office-furniture", span: "md:col-span-7" },
-  { name: "Sofas & Lounge Chairs", slug: "sofas-and-lounge-chairs", span: "md:col-span-7" },
-  { name: "Custom Furniture", slug: "custom-furniture", span: "md:col-span-5" },
+  { name: "Living Room", slug: "living-room", span: "md:col-span-7", coverImage: "/images/jean-philippe-delberghe-FWDHciBr55Q-unsplash.jpg" },
+  { name: "Bedroom", slug: "bedroom", span: "md:col-span-5", coverImage: "/images/urban-vintage-jWK-1PJMFeM-unsplash.jpg" },
+  { name: "Dining Room", slug: "dining-room", span: "md:col-span-5", coverImage: "/images/jonathan-borba-YdomJdFdbDo-unsplash.jpg" },
+  { name: "Office Furniture", slug: "office-furniture", span: "md:col-span-7", coverImage: "/images/scopic-ltd-NLlWwR4d3qU-unsplash.jpg" },
+  { name: "Sofas & Lounge Chairs", slug: "sofas-and-lounge-chairs", span: "md:col-span-7", coverImage: "/images/ambo-ampeng-KEGGJPKxcSc-unsplash.jpg" },
+  { name: "Custom Furniture", slug: "custom-furniture", span: "md:col-span-5", coverImage: "/images/hadi-yazdi-aznaveh-FoTZazW3WxY-unsplash.jpg" },
 ]
 
 const SPANS = ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7", "md:col-span-7", "md:col-span-5"]

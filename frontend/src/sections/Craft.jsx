@@ -1,5 +1,12 @@
 import { useSettings } from "../context/SettingsContext"
 
+const CRAFT_TILES = [
+  { label: "Wood textures", img: "/images/aung-myin-thu-EDdHTQcxzAE-unsplash.jpg" },
+  { label: "Upholstery", img: "/images/kevin-shek-kcxZ-YUZ8VE-unsplash.jpg" },
+  { label: "Fabric patterns", img: "/images/lisa-amann-lDAkoo6TpWE-unsplash.jpg" },
+  { label: "Joints & finishes", img: "/images/clay-banks-Y9iAaT2my2I-unsplash.jpg" },
+]
+
 export default function Craft() {
   const { settings } = useSettings()
   const title = settings?.craftsmanship?.title || "BEAUTY IS IN THE DETAILS."
@@ -12,9 +19,16 @@ export default function Craft() {
       {subtitle && <p className="eyebrow text-champagne mt-3">{subtitle}</p>}
       {body && <p className="mt-5 max-w-2xl text-sm text-ivory/80 leading-relaxed">{body}</p>}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
-        {["Wood textures", "Upholstery", "Fabric patterns", "Joints & finishes"].map((t) => (
-          <div key={t} className="ph aspect-square" role="img" aria-label={"Placeholder: " + t}>
-            <span className="absolute top-3 left-3 eyebrow text-deep">{t}</span>
+        {CRAFT_TILES.map((t) => (
+          <div key={t.label} className="relative aspect-square overflow-hidden bg-charcoal">
+            <img
+              src={t.img}
+              alt={t.label}
+              loading="lazy"
+              className="w-full h-full object-cover opacity-85"
+            />
+            <span className="absolute inset-0 bg-gradient-to-b from-charcoal/45 via-transparent to-transparent" />
+            <span className="absolute top-3 left-3 eyebrow text-ivory">{t.label}</span>
           </div>
         ))}
       </div>
