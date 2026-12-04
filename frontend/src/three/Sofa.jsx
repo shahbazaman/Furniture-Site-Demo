@@ -2,10 +2,10 @@ import { useEffect, useState, Suspense } from "react"
 import { useGLTF } from "@react-three/drei"
 import { GLB_MATCH, MODEL_URL } from "./config"
 
-// PLACEHOLDER sofa built from primitives. Used until /public/models/sofa.glb exists.
+// PLACEHOLDER sofa built from primitives. Used until a real GLB exists at modelUrl.
 function PlaceholderSofa({ fabric, colour, wood }) {
-  const up = { color: colour, roughness: fabric.rough, metalness: fabric.metal }
-  const w = { color: wood, roughness: 0.55 }
+  const up = { color: colour || "#603637", roughness: fabric?.rough ?? 0.75, metalness: fabric?.metal ?? 0 }
+  const w = { color: wood || "#6F4B32", roughness: 0.55 }
   return (
     <group position={[0, 0.1, 0]}>
       <mesh castShadow position={[0, 0.45, 0]}><boxGeometry args={[3.2, 0.35, 1.2]} /><meshStandardMaterial name="upholstery" {...up} /></mesh>
@@ -18,27 +18,57 @@ function PlaceholderSofa({ fabric, colour, wood }) {
   )
 }
 
-function GlbSofa({ fabric, colour, wood }) {
-  const { scene } = useGLTF(MODEL_URL)
+function GlbSofa({ modelUrl, fabric, colour, wood }) {
+  const { scene } = useGLTF(modelUrl)
   useEffect(() => {
     scene.traverse((o) => {
       if (!o.isMesh) return
       o.castShadow = true
       const m = o.material
       if (!m?.color) return
-      if (GLB_MATCH.wood.test(m.name)) m.color.set(wood)
-      else if (GLB_MATCH.upholstery.test(m.name)) { m.color.set(colour); m.roughness = fabric.rough }
+      if (GLB_MATCH.wood.test(m.name) && wood) {
+        m.color.set(wood)
+      } else if (GLB_MATCH.upholstery.test(m.name)) {
+        if (colour) m.color.set(colour)
+        if (fabric?.rough !== undefined) m.roughness = fabric.rough
+        if (fabric?.metal !== undefined) m.metalness = fabric.metal
+      }
     })
   }, [scene, fabric, colour, wood])
   return <primitive object={scene} />
 }
 
 // Checks if a real model exists; otherwise shows the labelled placeholder.
-export default function Sofa(props) {
+export default function Sofa({ modelUrl = MODEL_URL, ...props }) {
+  const targetUrl = modelUrl || MODEL_URL
   const [hasGlb, setHasGlb] = useState(false)
+
   useEffect(() => {
-    fetch(MODEL_URL, { method: "HEAD" }).then((r) => setHasGlb(r.ok && !(r.headers.get("content-type") || "").includes("html"))).catch(() => {})
-  }, [])
-  return hasGlb ? <Suspense fallback={<PlaceholderSofa {...props} />}><GlbSofa {...props} /></Suspense> : <PlaceholderSofa {...props} />
+    let active = true
+    setHasGlb(false)
+    fetch(targetUrl, { method: "HEAD" })
+      .then((r) => {
+        if (!active) return
+        setHasGlb(r.ok && !(r.headers.get("content-type") || "").includes("html"))
+      })
+      .catch(() => {
+        if (active) setHasGlb(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [targetUrl])
+
+  return hasGlb ? (
+    <Suspense fallback={<PlaceholderSofa {...props} />}>
+      <GlbSofa modelUrl={targetUrl} {...props} />
+    </Suspense>
+  ) : (
+    <PlaceholderSofa {...props} />
+  )
 }
-export const usingPlaceholder = () => fetch(MODEL_URL, { method: "HEAD" }).then((r) => !(r.ok && !(r.headers.get("content-type") || "").includes("html"))).catch(() => true)
+
+export const usingPlaceholder = (url = MODEL_URL) =>
+  fetch(url, { method: "HEAD" })
+    .then((r) => !(r.ok && !(r.headers.get("content-type") || "").includes("html")))
+    .catch(() => true)

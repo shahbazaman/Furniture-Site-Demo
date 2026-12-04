@@ -1,16 +1,61 @@
-import { useState } from "react"
-import Loader from "./components/Loader"; import Nav from "./components/Nav"; import Footer from "./components/Footer"
-import Hero from "./sections/Hero"; import Story from "./sections/Story"; import Collections from "./sections/Collections"
-import ScrollStory from "./sections/ScrollStory"; import Configurator from "./sections/Configurator"; import Featured from "./sections/Featured"
-import Craft from "./sections/Craft"; import Lookbook from "./sections/Lookbook"; import Testimonials from "./sections/Testimonials"; import Contact from "./sections/Contact"
+import { lazy, Suspense, useEffect } from "react"
+import { Route, Routes, useLocation } from "react-router-dom"
+import { AuthProvider } from "./context/AuthContext"
+import { SettingsProvider } from "./context/SettingsContext"
+import { WishlistProvider } from "./context/WishlistContext"
+import { CartProvider } from "./context/CartContext"
+import Home from "./pages/Home"
+import CollectionPage from "./pages/CollectionPage"
+import ProductPage from "./pages/ProductPage"
+import CartPage from "./pages/CartPage"
+import CheckoutPage from "./pages/CheckoutPage"
+import OrderConfirmation from "./pages/OrderConfirmation"
+import Privacy from "./pages/Privacy"
+import Terms from "./pages/Terms"
+import NotFound from "./pages/NotFound"
+
+const AdminRoutes = lazy(() => import("./pages/admin/AdminRoutes"))
+
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0)
+    }
+  }, [pathname, hash])
+  return null
+}
+
 export default function App() {
-  const [ready, setReady] = useState(false)
   return (
-    <>
-      {!ready && <Loader onDone={() => setReady(true)} />}
-      <Nav />
-      <main><Hero /><Story /><Collections /><ScrollStory /><Configurator /><Featured /><Craft /><Lookbook /><Testimonials /><Contact /></main>
-      <Footer />
-    </>
+    <AuthProvider>
+      <SettingsProvider>
+        <WishlistProvider>
+          <CartProvider>
+            <ScrollManager />
+            <Suspense
+              fallback={
+                <div className="min-h-screen bg-ivory flex items-center justify-center">
+                  <p className="eyebrow text-walnut">Loading…</p>
+                </div>
+              }
+            >
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/collections/:slug" element={<CollectionPage />} />
+                <Route path="/products/:slug" element={<ProductPage />} />
+                <Route path="/cart" element={<CartPage />} />
+                <Route path="/checkout" element={<CheckoutPage />} />
+                <Route path="/orders/:id" element={<OrderConfirmation />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/terms" element={<Terms />} />
+                <Route path="/admin/*" element={<AdminRoutes />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </CartProvider>
+        </WishlistProvider>
+      </SettingsProvider>
+    </AuthProvider>
   )
 }

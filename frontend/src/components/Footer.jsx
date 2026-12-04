@@ -1,13 +1,90 @@
+import { Link } from "react-router-dom"
 import Logo from "./Logo"
+import { useSettings } from "../context/SettingsContext"
+import { formatAddress } from "../utils/format"
+import { buildWhatsAppUrl } from "../utils/whatsapp"
+
 export default function Footer() {
+  const { settings } = useSettings()
+  const brandName = settings?.brand?.name || "RUVARI"
+  const tagline = settings?.brand?.tagline || "The Art of Legacy"
+  const addressText = formatAddress(settings?.address)
+  const whatsappUrl = buildWhatsAppUrl(settings?.whatsappNumber)
+
+  const socialLinks = [
+    ["Instagram", settings?.social?.instagram],
+    ["Facebook", settings?.social?.facebook],
+    ["Pinterest", settings?.social?.pinterest],
+    ["YouTube", settings?.social?.youtube],
+  ].filter(([, url]) => Boolean(url && String(url).trim()))
+
   return (
     <footer className="bg-burgundy text-ivory px-6 md:px-12 pt-20 pb-10">
       <div className="grid md:grid-cols-4 gap-12">
-        <div className="md:col-span-2"><Logo /><p className="eyebrow text-champagne mt-6">The Art of Legacy</p><p className="mt-6 max-w-sm text-ivory/70 text-sm leading-relaxed">Furniture created to become part of your legacy.</p></div>
-        <div><h3 className="eyebrow mb-5 text-champagne">Explore</h3><ul className="space-y-3 text-sm text-ivory/80"><li><a href="#collections">Collections</a></li><li><a href="#story">Our Story</a></li><li><a href="#craft">Craftsmanship</a></li><li><a href="#contact">Contact</a></li></ul></div>
-        <div><h3 className="eyebrow mb-5 text-champagne">Legal</h3><ul className="space-y-3 text-sm text-ivory/80"><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms &amp; Conditions</a></li></ul><p className="text-xs text-ivory/50 mt-6">Instagram / Facebook links: set in admin (Account 2).</p></div>
+        <div className="md:col-span-2">
+          <Logo />
+          <p className="eyebrow text-champagne mt-6">{tagline}</p>
+          <p className="mt-6 max-w-sm text-ivory/70 text-sm leading-relaxed">
+            Furniture created to become part of your legacy.
+          </p>
+          {(addressText || settings?.contact?.email || settings?.contact?.phone || whatsappUrl) && (
+            <div className="mt-6 space-y-1.5 text-xs text-ivory/75">
+              {addressText && <p>{addressText}</p>}
+              {settings?.contact?.phone && <p>{settings.contact.phone}</p>}
+              {settings?.contact?.email && <p>{settings.contact.email}</p>}
+              {whatsappUrl && (
+                <p className="pt-1">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline text-champagne hover:text-ivory"
+                  >
+                    WhatsApp Concierge
+                  </a>
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div>
+          <h3 className="eyebrow mb-5 text-champagne">Explore</h3>
+          <ul className="space-y-3 text-sm text-ivory/80">
+            <li><Link to="/collections/all">All Pieces</Link></li>
+            <li><Link to="/#collections">Collections</Link></li>
+            <li><Link to="/#story">Our Story</Link></li>
+            <li><Link to="/#craft">Craftsmanship</Link></li>
+            <li><Link to="/#contact">Contact</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="eyebrow mb-5 text-champagne">Legal</h3>
+          <ul className="space-y-3 text-sm text-ivory/80">
+            <li><Link to="/privacy">Privacy Policy</Link></li>
+            <li><Link to="/terms">Terms &amp; Conditions</Link></li>
+          </ul>
+          {socialLinks.length > 0 && (
+            <div className="mt-8">
+              <h4 className="eyebrow mb-3 text-champagne">Follow</h4>
+              <ul className="space-y-2 text-sm text-ivory/80">
+                {socialLinks.map(([label, url]) => (
+                  <li key={label}>
+                    <a href={url} target="_blank" rel="noreferrer" className="hover:underline">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
-      <p className="mt-16 text-xs text-ivory/50">© {new Date().getFullYear()} RUVARI. All rights reserved.</p>
+
+      <p className="mt-16 text-xs text-ivory/50">
+        © {new Date().getFullYear()} {brandName}. All rights reserved.
+      </p>
     </footer>
   )
 }

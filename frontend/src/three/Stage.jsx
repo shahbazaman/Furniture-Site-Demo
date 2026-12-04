@@ -4,7 +4,7 @@ import { useRef, Suspense } from "react"
 import * as THREE from "three"
 import Sofa from "./Sofa"
 import { scrollState } from "./store"
-import { FABRICS, COLOURS, WOODS } from "./config"
+import { FABRICS, COLOURS, WOODS, MODEL_URL } from "./config"
 
 const mobile = () => typeof window !== "undefined" && window.innerWidth < 768
 
@@ -38,7 +38,9 @@ function Room() {
 }
 
 export function ScrollStage({ k = "hero", room = false, fabricId = "velvet", colourId = "burgundy", woodId = "walnut" }) {
-  const fabric = FABRICS.find((f) => f.id === fabricId); const colour = COLOURS.find((c) => c.id === colourId).hex; const wood = WOODS.find((w) => w.id === woodId).hex
+  const fabric = FABRICS.find((f) => f.id === fabricId) || FABRICS[0]
+  const colour = (COLOURS.find((c) => c.id === colourId) || COLOURS[0]).hex
+  const wood = (WOODS.find((w) => w.id === woodId) || WOODS[0]).hex
   return (
     <Canvas shadows={!mobile()} dpr={mobile() ? [1, 1.25] : [1, 1.75]} camera={{ position: [0, 1.8, 8], fov: 35 }} gl={{ antialias: !mobile() }}>
       <Suspense fallback={null}>
@@ -64,14 +66,26 @@ function CamMove({ view }) {
   return null
 }
 
-export function ConfigStage({ fabricId, colourId, woodId, view }) {
-  const fabric = FABRICS.find((f) => f.id === fabricId); const colour = COLOURS.find((c) => c.id === colourId).hex; const wood = WOODS.find((w) => w.id === woodId).hex
+export function ConfigStage({
+  fabric,
+  colour,
+  wood,
+  modelUrl = MODEL_URL,
+  fabricId,
+  colourId,
+  woodId,
+  view,
+}) {
+  const resolvedFabric = fabric || FABRICS.find((f) => f.id === fabricId) || FABRICS[0]
+  const resolvedColour = colour || (COLOURS.find((c) => c.id === colourId) || COLOURS[0]).hex
+  const resolvedWood = wood || (WOODS.find((w) => w.id === woodId) || WOODS[0]).hex
+
   return (
     <Canvas shadows={!mobile()} dpr={[1, 1.5]} camera={{ position: [3.5, 2, 5.5], fov: 35 }}>
       <Suspense fallback={null}>
         <ambientLight intensity={0.4} /><directionalLight position={[4, 6, 3]} intensity={1.3} castShadow />
         <Environment preset="apartment" />
-        <Sofa fabric={fabric} colour={colour} wood={wood} />
+        <Sofa modelUrl={modelUrl} fabric={resolvedFabric} colour={resolvedColour} wood={resolvedWood} />
         <ContactShadows position={[0, 0.01, 0]} opacity={0.5} scale={10} blur={2.4} far={3} />
         <OrbitControls enablePan={false} minDistance={3} maxDistance={9} maxPolarAngle={Math.PI / 2.05} target={[0, 0.8, 0]} />
         <CamMove view={view} />
