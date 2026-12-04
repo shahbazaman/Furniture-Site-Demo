@@ -37,11 +37,11 @@ export default function Login() {
 
   return (
     <>
-      <SEO title="Admin Sign In — RUVARI" />
+      <SEO title="Admin Sign In — NAUME" />
       <div className="min-h-screen bg-ivory flex items-center justify-center px-6">
         <div className="w-full max-w-md bg-cream border border-champagne p-8 md:p-10 space-y-6">
           <div>
-            <p className="eyebrow text-walnut">RUVARI</p>
+            <p className="eyebrow text-walnut">NAUME</p>
             <h1 className="text-3xl md:text-4xl mt-2">Admin Sign In</h1>
             <p className="text-xs text-warm mt-2">
               Authenticate with your administrator credentials.

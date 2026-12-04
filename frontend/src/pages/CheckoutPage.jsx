@@ -52,7 +52,7 @@ export default function CheckoutPage() {
 
   return (
     <>
-      <SEO title="Checkout — RUVARI" />
+      <SEO title="Checkout — NAUME" />
       <Nav />
       <main className="pt-28 pb-24 px-6 md:px-12 min-h-screen bg-ivory">
         <div className="max-w-4xl mx-auto">

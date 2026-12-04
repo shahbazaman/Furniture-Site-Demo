@@ -29,7 +29,7 @@ export default function AdminLayout() {
         <div>
           <div className="px-5 sm:px-6 py-4 md:py-6 border-b border-ivory/15 flex items-center justify-between">
             <div>
-              <p className="serif text-xl md:text-2xl tracking-[0.3em]">RUVARI</p>
+              <p className="serif text-xl md:text-2xl tracking-[0.3em]">NAUME</p>
               <p className="eyebrow text-champagne mt-1">Admin Atelier</p>
             </div>
             <button

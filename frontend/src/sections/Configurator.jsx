@@ -23,7 +23,7 @@ export default function Configurator() {
   useEffect(() => {
     let active = true
     productService
-      .getBySlug("ruvari-signature-sofa")
+      .getBySlug("naume-signature-sofa")
       .catch(() => productService.list({ featured: true, limit: 1 }).then((d) => d.products?.[0]))
       .then((p) => {
         if (!active || !p) return
@@ -52,7 +52,7 @@ export default function Configurator() {
   const selectedColour = colours.find((x) => x.id === colourId) || colours[0]
   const selectedWood = woodFinishes.find((x) => x.id === woodId) || woodFinishes[0]
   const modelUrl = product?.modelUrl || MODEL_URL
-  const title = product?.name || "RUVARI Signature Sofa"
+  const title = product?.name || "NAUME Signature Sofa"
   const priceLabel = formatPrice(product?.price)
 
   useEffect(() => {

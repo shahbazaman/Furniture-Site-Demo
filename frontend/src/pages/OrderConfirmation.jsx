@@ -11,7 +11,7 @@ export default function OrderConfirmation() {
 
   return (
     <>
-      <SEO title="Order Recorded — RUVARI" />
+      <SEO title="Order Recorded — NAUME" />
       <Nav />
       <main className="pt-28 pb-24 px-6 md:px-12 min-h-[75vh] bg-ivory">
         <div className="max-w-2xl mx-auto bg-cream p-8 border border-champagne space-y-4">

@@ -12,7 +12,7 @@ export default function CartPage() {
 
   return (
     <>
-      <SEO title="Shopping Bag — RUVARI" />
+      <SEO title="Shopping Bag — NAUME" />
       <Nav />
       <main className="pt-28 pb-24 px-6 md:px-12 min-h-screen bg-ivory">
         <div className="max-w-5xl mx-auto">

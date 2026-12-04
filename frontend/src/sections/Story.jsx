@@ -48,7 +48,7 @@ export default function Story() {
             MORE THAN FURNITURE.<br />A LEGACY IN EVERY DETAIL.
           </h2>
           <p className="mt-6 sm:mt-8 max-w-lg text-warm leading-relaxed text-sm sm:text-base">
-            At Ruvari, furniture is more than an object. It is a reflection of identity,
+            At Naume, furniture is more than an object. It is a reflection of identity,
             craftsmanship and the spaces we call home.
           </p>
           <div className="mt-10 sm:mt-16 grid sm:grid-cols-3 gap-6 sm:gap-8">

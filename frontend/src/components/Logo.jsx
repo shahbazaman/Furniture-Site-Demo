@@ -4,7 +4,7 @@ import { useSettings } from "../context/SettingsContext"
 export default function Logo({ className = "", light = true }) {
   const { settings } = useSettings()
   const logoUrl = settings?.logoUrl
-  const brandName = settings?.brand?.name || "RUVARI"
+  const brandName = settings?.brand?.name || "NAUME"
   const c = light ? "#F7F3ED" : "#603637"
 
   if (logoUrl) {

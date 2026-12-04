@@ -31,7 +31,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <SEO title="Dashboard — RUVARI Admin" />
+      <SEO title="Dashboard — NAUME Admin" />
       <div className="space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

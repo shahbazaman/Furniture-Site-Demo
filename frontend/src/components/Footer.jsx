@@ -6,7 +6,7 @@ import { buildWhatsAppUrl } from "../utils/whatsapp"
 
 export default function Footer() {
   const { settings } = useSettings()
-  const brandName = settings?.brand?.name || "RUVARI"
+  const brandName = settings?.brand?.name || "NAUME"
   const tagline = settings?.brand?.tagline || "The Art of Legacy"
   const addressText = formatAddress(settings?.address)
   const whatsappUrl = buildWhatsAppUrl(settings?.whatsappNumber)

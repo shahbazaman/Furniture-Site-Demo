@@ -68,8 +68,8 @@ const SHARED_WOODS = [
 
 const PRODUCTS = [
   {
-    name: "RUVARI Signature Sofa",
-    slug: "ruvari-signature-sofa",
+    name: "NAUME Signature Sofa",
+    slug: "naume-signature-sofa",
     categorySlug: "sofas-and-lounge-chairs",
     description: "Curved velvet silhouette with tapered legs. Dimensions and price available on enquiry.",
     images: ["/images/ambo-ampeng-KEGGJPKxcSc-unsplash.jpg", "/images/hadi-yazdi-aznaveh-FoTZazW3WxY-unsplash.jpg"],
@@ -294,7 +294,7 @@ export async function seedDatabase() {
   await User.findOneAndUpdate(
     { email: normalizedEmail },
     {
-      name: "RUVARI Admin",
+      name: "NAUME Admin",
       email: normalizedEmail,
       passwordHash,
       role: "admin",
@@ -318,6 +318,8 @@ export async function seedDatabase() {
     )
     categoryMap[slug] = doc._id
   }
+
+  await Product.deleteMany({ slug: "ruvari-signature-sofa" })
 
   for (const p of PRODUCTS) {
     const categoryId = categoryMap[p.categorySlug] || null
@@ -346,7 +348,15 @@ export async function seedDatabase() {
 
   await SiteSettings.findOneAndUpdate(
     { key: "singleton" },
-    { $setOnInsert: { key: "singleton" } },
+    {
+      $set: {
+        "brand.name": "NAUME",
+        "seo.title": "NAUME — The Art of Legacy",
+        "seo.description":
+          "NAUME: premium furniture designed to live, built to last. The Art of Legacy.",
+      },
+      $setOnInsert: { key: "singleton" },
+    },
     { upsert: true, new: true, setDefaultsOnInsert: true }
   )
 

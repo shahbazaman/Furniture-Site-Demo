@@ -5,7 +5,7 @@ import { useSettings } from "../context/SettingsContext"
 
 export default function Privacy() {
   const { settings } = useSettings()
-  const brand = settings?.brand?.name || "RUVARI"
+  const brand = settings?.brand?.name || "NAUME"
 
   return (
     <>

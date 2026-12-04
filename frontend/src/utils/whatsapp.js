@@ -16,9 +16,9 @@ export function buildWhatsAppUrl(
 
   const lines = []
   if (productName) {
-    lines.push(`Hello RUVARI, I would like to enquire about ${productName}.`)
+    lines.push(`Hello NAUME, I would like to enquire about ${productName}.`)
   } else {
-    lines.push("Hello RUVARI, I would like to enquire about a bespoke furniture piece.")
+    lines.push("Hello NAUME, I would like to enquire about a bespoke furniture piece.")
   }
 
   const details = []

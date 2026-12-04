@@ -34,10 +34,10 @@ export default function Home() {
   return (
     <>
       <SEO
-        title={settings?.seo?.title || "RUVARI — The Art of Legacy"}
+        title={settings?.seo?.title || "NAUME — The Art of Legacy"}
         description={
           settings?.seo?.description ||
-          "RUVARI: premium furniture designed to live, built to last. The Art of Legacy."
+          "NAUME: premium furniture designed to live, built to last. The Art of Legacy."
         }
       />
       {!ready && <Loader onDone={() => setReady(true)} />}

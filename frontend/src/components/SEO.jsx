@@ -15,7 +15,7 @@ export default function SEO({ title, description, jsonLd }) {
       meta.setAttribute("content", description)
     }
 
-    const scriptId = "ruvari-jsonld"
+    const scriptId = "naume-jsonld"
     let script = document.getElementById(scriptId)
     if (jsonLd) {
       if (!script) {

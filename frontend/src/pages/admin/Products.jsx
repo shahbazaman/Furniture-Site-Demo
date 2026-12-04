@@ -41,7 +41,7 @@ export default function Products() {
 
   return (
     <>
-      <SEO title="Products — RUVARI Admin" />
+      <SEO title="Products — NAUME Admin" />
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

@@ -42,7 +42,7 @@ export default function Enquiries() {
 
   return (
     <>
-      <SEO title="Enquiries — RUVARI Admin" />
+      <SEO title="Enquiries — NAUME Admin" />
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

@@ -68,7 +68,7 @@ export default function Categories() {
 
   return (
     <>
-      <SEO title="Categories — RUVARI Admin" />
+      <SEO title="Categories — NAUME Admin" />
       <div className="space-y-8">
         <div>
           <p className="eyebrow text-walnut">Collections</p>

@@ -4,7 +4,7 @@ const siteSettingsSchema = new mongoose.Schema(
   {
     key: { type: String, default: "singleton", unique: true },
     brand: {
-      name: { type: String, default: "RUVARI" },
+      name: { type: String, default: "NAUME" },
       tagline: { type: String, default: "The Art of Legacy" },
     },
     logoUrl: { type: String, default: "" },
@@ -48,10 +48,10 @@ const siteSettingsSchema = new mongoose.Schema(
       body: { type: String, default: "" },
     },
     seo: {
-      title: { type: String, default: "RUVARI — The Art of Legacy" },
+      title: { type: String, default: "NAUME — The Art of Legacy" },
       description: {
         type: String,
-        default: "RUVARI: premium furniture designed to live, built to last. The Art of Legacy.",
+        default: "NAUME: premium furniture designed to live, built to last. The Art of Legacy.",
       },
       ogImage: { type: String, default: "" },
     },

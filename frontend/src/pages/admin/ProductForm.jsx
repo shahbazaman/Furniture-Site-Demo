@@ -118,7 +118,7 @@ export default function ProductForm() {
 
   return (
     <>
-      <SEO title={`${isEdit ? "Edit" : "New"} Product — RUVARI Admin`} />
+      <SEO title={`${isEdit ? "Edit" : "New"} Product — NAUME Admin`} />
       <div className="space-y-6">
         <div className="flex items-center justify-between gap-4">
           <div>

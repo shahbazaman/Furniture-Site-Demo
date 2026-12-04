@@ -68,7 +68,7 @@ export default function Testimonials() {
 
   return (
     <>
-      <SEO title="Testimonials — RUVARI Admin" />
+      <SEO title="Testimonials — NAUME Admin" />
       <div className="space-y-8">
         <div>
           <p className="eyebrow text-walnut">Client Words</p>

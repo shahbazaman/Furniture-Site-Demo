@@ -51,7 +51,7 @@ export default function Settings() {
 
   return (
     <>
-      <SEO title="Site Settings — RUVARI Admin" />
+      <SEO title="Site Settings — NAUME Admin" />
       <div className="space-y-6">
         <div>
           <p className="eyebrow text-walnut">Configuration</p>

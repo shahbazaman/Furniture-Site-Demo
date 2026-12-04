@@ -6,7 +6,7 @@ import SEO from "../components/SEO"
 export default function NotFound() {
   return (
     <>
-      <SEO title="Page Not Found — RUVARI" />
+      <SEO title="Page Not Found — NAUME" />
       <Nav />
       <main className="pt-32 pb-24 px-6 md:px-12 min-h-[75vh] bg-ivory flex flex-col items-center justify-center text-center">
         <p className="eyebrow text-walnut">404</p>

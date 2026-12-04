@@ -39,7 +39,7 @@ app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"))
 app.use(express.json({ limit: "1mb" }))
 
 app.get("/api/health", (req, res) => {
-  res.json({ ok: true, service: "ruvari-api" })
+  res.json({ ok: true, service: "naume-api" })
 })
 
 app.use(async (req, res, next) => {
@@ -68,7 +68,7 @@ if (!process.env.VERCEL && process.env.NODE_ENV !== "test") {
   connectDB()
     .then(() => {
       app.listen(PORT, () => {
-        console.log(`RUVARI API listening on port ${PORT}`)
+        console.log(`NAUME API listening on port ${PORT}`)
       })
     })
     .catch((err) => {

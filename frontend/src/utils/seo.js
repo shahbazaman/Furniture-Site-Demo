@@ -9,7 +9,7 @@ export function buildProductJsonLd(product, url) {
     image: Array.isArray(product.images) && product.images.length > 0 ? product.images : undefined,
     brand: {
       "@type": "Brand",
-      name: "RUVARI",
+      name: "NAUME",
     },
     category: product.category?.name || undefined,
     url,

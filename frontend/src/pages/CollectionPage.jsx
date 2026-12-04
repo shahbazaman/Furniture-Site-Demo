@@ -72,8 +72,8 @@ export default function CollectionPage() {
   }, [slug, search, material])
 
   const pageTitle = currentCategory?.name
-    ? `${currentCategory.name} — RUVARI`
-    : "All Collections — RUVARI"
+    ? `${currentCategory.name} — NAUME`
+    : "All Collections — NAUME"
 
   const applySearch = (e) => {
     e.preventDefault()
@@ -87,7 +87,7 @@ export default function CollectionPage() {
     <>
       <SEO
         title={pageTitle}
-        description={currentCategory?.description || "Explore curated RUVARI furniture collections."}
+        description={currentCategory?.description || "Explore curated NAUME furniture collections."}
       />
       <Nav />
       <main className="pt-24 sm:pt-28 pb-20 sm:pb-24 px-5 sm:px-8 md:px-12 min-h-screen bg-ivory">

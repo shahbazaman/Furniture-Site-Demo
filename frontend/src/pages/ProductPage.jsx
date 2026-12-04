@@ -73,7 +73,7 @@ export default function ProductPage() {
   if (error || !product) {
     return (
       <>
-        <SEO title="Piece Not Found — RUVARI" />
+        <SEO title="Piece Not Found — NAUME" />
         <Nav />
         <main className="pt-32 pb-24 px-6 md:px-12 min-h-[75vh] bg-ivory flex flex-col items-center justify-center text-center">
           <p className="eyebrow text-walnut">Catalogue</p>
@@ -138,7 +138,7 @@ export default function ProductPage() {
     setTimeout(() => setAddedNotice(false), 2500)
   }
 
-  const brandName = settings?.brand?.name || "RUVARI"
+  const brandName = settings?.brand?.name || "NAUME"
   const jsonLd = buildProductJsonLd(product, productUrl)
 
   return (

@@ -27,7 +27,7 @@ export default function Orders() {
 
   return (
     <>
-      <SEO title="Orders — RUVARI Admin" />
+      <SEO title="Orders — NAUME Admin" />
       <div className="space-y-6">
         <div>
           <p className="eyebrow text-walnut">Fulfillment</p>
