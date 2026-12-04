@@ -3,22 +3,6 @@ import { useGLTF } from "@react-three/drei"
 import * as THREE from "three"
 import { GLB_MATCH, MODEL_URL } from "./config"
 
-// PLACEHOLDER sofa built from primitives. Used when no GLB exists at modelUrl.
-function PlaceholderSofa({ fabric, colour, wood }) {
-  const up = { color: colour || "#603637", roughness: fabric?.rough ?? 0.75, metalness: fabric?.metal ?? 0 }
-  const w = { color: wood || "#6F4B32", roughness: 0.55 }
-  return (
-    <group position={[0, 0.1, 0]}>
-      <mesh castShadow position={[0, 0.45, 0]}><boxGeometry args={[3.2, 0.35, 1.2]} /><meshStandardMaterial name="upholstery" {...up} /></mesh>
-      {[-1.05, 0, 1.05].map((x) => <mesh key={x} castShadow position={[x, 0.75, 0.05]}><boxGeometry args={[1, 0.28, 1.05]} /><meshStandardMaterial name="upholstery" {...up} /></mesh>)}
-      <mesh castShadow position={[0, 1.15, -0.5]}><boxGeometry args={[3.2, 0.9, 0.3]} /><meshStandardMaterial name="upholstery" {...up} /></mesh>
-      {[-1.7, 1.7].map((x) => <mesh key={x} castShadow position={[x, 0.8, 0]}><boxGeometry args={[0.28, 0.9, 1.2]} /><meshStandardMaterial name="upholstery" {...up} /></mesh>)}
-      {[[-1.45, -0.45], [1.45, -0.45], [-1.45, 0.45], [1.45, 0.45]].map(([x, z], i) => <mesh key={i} castShadow position={[x, 0.12, z]}><cylinderGeometry args={[0.07, 0.05, 0.3, 16]} /><meshStandardMaterial name="wood" {...w} /></mesh>)}
-      <mesh position={[0, 0.3, 0]}><boxGeometry args={[3.3, 0.06, 1.25]} /><meshStandardMaterial name="wood" {...w} /></mesh>
-    </group>
-  )
-}
-
 function GlbSofa({ modelUrl, fabric, colour, wood }) {
   const { scene } = useGLTF(modelUrl)
 
@@ -78,12 +62,17 @@ function GlbSofa({ modelUrl, fabric, colour, wood }) {
   return <primitive object={cloned} />
 }
 
-// Checks if a real model exists; otherwise shows the labelled placeholder.
+// Loads real GLB directly with no boxy primitive skeleton or loader while fetching.
 export default function Sofa({ modelUrl = MODEL_URL, ...props }) {
   const targetUrl = modelUrl || MODEL_URL
-  const [hasGlb, setHasGlb] = useState(false)
+  const isLocalModel = targetUrl.startsWith("/models/")
+  const [hasGlb, setHasGlb] = useState(isLocalModel)
 
   useEffect(() => {
+    if (isLocalModel) {
+      setHasGlb(true)
+      return
+    }
     let active = true
     setHasGlb(false)
     fetch(targetUrl, { method: "HEAD" })
@@ -97,14 +86,13 @@ export default function Sofa({ modelUrl = MODEL_URL, ...props }) {
     return () => {
       active = false
     }
-  }, [targetUrl])
+  }, [targetUrl, isLocalModel])
 
-  return hasGlb ? (
-    <Suspense fallback={<PlaceholderSofa {...props} />}>
+  if (!hasGlb) return null
+  return (
+    <Suspense fallback={null}>
       <GlbSofa modelUrl={targetUrl} {...props} />
     </Suspense>
-  ) : (
-    <PlaceholderSofa {...props} />
   )
 }
 

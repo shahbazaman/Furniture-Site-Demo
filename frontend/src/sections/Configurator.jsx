@@ -127,7 +127,7 @@ export default function Configurator() {
         <div className="lg:col-span-3">
           <div className="relative h-[44vh] sm:h-[55vh] lg:h-[70vh] bg-ivory">
             {canWebGL() ? (
-              <Suspense fallback={<p className="p-6 text-sm">Loading 3D…</p>}>
+              <Suspense fallback={null}>
                 <ConfigStage
                   fabric={selectedFabric}
                   colour={selectedColour?.hex}

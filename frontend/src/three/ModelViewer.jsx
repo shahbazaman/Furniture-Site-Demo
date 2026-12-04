@@ -31,7 +31,7 @@ export default function ModelViewer({
     <div>
       <div className={`relative ${heightClass} bg-ivory overflow-hidden`}>
         {canWebGL() ? (
-          <Suspense fallback={<p className="p-6 text-sm text-warm">Loading 3D preview…</p>}>
+          <Suspense fallback={null}>
             <ConfigStage
               fabric={fabric}
               colour={colour}
