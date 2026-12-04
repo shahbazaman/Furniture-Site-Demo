@@ -323,6 +323,7 @@ export async function seedDatabase() {
 
   for (const p of PRODUCTS) {
     const categoryId = categoryMap[p.categorySlug] || null
+    const productImages = [1, 2, 3, 4].map((n) => `/images/products/${p.slug}/${n}.jpg`)
     await Product.findOneAndUpdate(
       { slug: p.slug },
       {
@@ -331,7 +332,7 @@ export async function seedDatabase() {
         category: categoryId,
         description: p.description,
         price: null,
-        images: p.images,
+        images: productImages,
         modelUrl: p.modelUrl,
         materials: p.customizable ? SHARED_MATERIALS : [],
         colours: p.customizable ? SHARED_COLOURS : [],

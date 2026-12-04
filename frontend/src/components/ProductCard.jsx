@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 import { Heart } from "lucide-react"
 import { Link } from "react-router-dom"
 import { useWishlist } from "../context/WishlistContext"
@@ -7,8 +8,24 @@ export default function ProductCard({ product }) {
   const { has, toggle } = useWishlist()
   const wished = has(product._id)
   const priceLabel = formatPrice(product.price)
-  const imageUrl = Array.isArray(product.images) && product.images.length > 0 ? product.images[0] : ""
+  const images = Array.isArray(product.images) ? product.images.filter(Boolean) : []
   const targetUrl = !product.sample && product.slug ? `/products/${product.slug}` : null
+
+  const [hovered, setHovered] = useState(false)
+  const [angleIdx, setAngleIdx] = useState(0)
+
+  useEffect(() => {
+    if (!hovered || images.length <= 1) {
+      setAngleIdx(0)
+      return
+    }
+    // Immediately show the alternate angle on hover, then cycle smoothly across all angles.
+    setAngleIdx(1)
+    const timer = setInterval(() => {
+      setAngleIdx((i) => (i + 1) % images.length)
+    }, 1300)
+    return () => clearInterval(timer)
+  }, [hovered, images.length])
 
   const handleWishlist = (e) => {
     e.preventDefault()
@@ -18,14 +35,37 @@ export default function ProductCard({ product }) {
 
   const inner = (
     <>
-      <div className="ph aspect-[3/4] overflow-hidden relative">
-        {imageUrl && (
+      <div
+        className={(images.length > 0 ? "bg-cream" : "ph") + " aspect-[3/4] overflow-hidden relative"}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
+        {images.map((src, idx) => (
           <img
-            src={imageUrl}
-            alt={product.name}
-            loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 relative z-[1]"
+            key={src + idx}
+            src={src}
+            alt={idx === 0 ? product.name : `${product.name} — angle ${idx + 1}`}
+            loading={idx === 0 ? "lazy" : "eager"}
+            className={
+              "absolute inset-0 w-full h-full object-cover transition-all duration-700 " +
+              (idx === angleIdx
+                ? "opacity-100 scale-100 group-hover:scale-105 z-[1]"
+                : "opacity-0 scale-105 pointer-events-none z-0")
+            }
           />
+        ))}
+        {images.length > 1 && hovered && (
+          <div className="absolute bottom-3 inset-x-3 z-10 flex gap-1.5 pointer-events-none">
+            {images.map((_, idx) => (
+              <span
+                key={idx}
+                className={
+                  "h-0.5 flex-1 transition-colors duration-300 " +
+                  (idx === angleIdx ? "bg-ivory" : "bg-ivory/40")
+                }
+              />
+            ))}
+          </div>
         )}
         <button
           type="button"
