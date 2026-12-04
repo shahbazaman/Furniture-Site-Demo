@@ -174,11 +174,13 @@ export default function Contact() {
             onChange={(e) => setF({ ...f, message: e.target.value })}
           />
         </label>
-        <button disabled={st.s === "busy"} className="btn border-ivory hover:bg-ivory hover:text-burgundy">
-          {st.s === "busy" ? "Sending…" : "Send enquiry"}
-        </button>
+        <div className="pt-2 flex justify-center">
+          <button disabled={st.s === "busy"} className="btn border-ivory hover:bg-ivory hover:text-burgundy">
+            {st.s === "busy" ? "Sending…" : "Send enquiry"}
+          </button>
+        </div>
         {st.msg && (
-          <p role="status" className="text-sm">
+          <p role="status" className="text-sm text-center">
             {st.msg}
           </p>
         )}

@@ -42,6 +42,7 @@ export default function Craft() {
   const body = settings?.craftsmanship?.body
 
   useEffect(() => {
+    ScrollTrigger.config({ ignoreMobileResize: true })
     const observers = []
     CRAFT_PLATES.forEach((plate) => {
       const el = document.getElementById(plate.id)
@@ -52,7 +53,7 @@ export default function Craft() {
             if (entry.isIntersecting) setActiveId(plate.id)
           })
         },
-        { rootMargin: "-35% 0px -45% 0px", threshold: 0 }
+        { rootMargin: "-25% 0px -45% 0px", threshold: 0 }
       )
       obs.observe(el)
       observers.push(obs)
@@ -66,24 +67,37 @@ export default function Craft() {
       gsap.utils.toArray(".craft-parallax-img").forEach((img) => {
         gsap.fromTo(
           img,
-          { yPercent: -8, scale: 1.12 },
+          { yPercent: -12, scale: 1.24 },
           {
-            yPercent: 8,
-            scale: 1.12,
+            yPercent: 12,
+            scale: 1.24,
             ease: "none",
             scrollTrigger: {
               trigger: img.parentElement,
               start: "top bottom",
               end: "bottom top",
               scrub: true,
+              invalidateOnRefresh: true,
             },
           }
         )
       })
     }, sectionRef)
 
+    let refreshTimer
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            clearTimeout(refreshTimer)
+            refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 150)
+          })
+        : null
+    if (ro) ro.observe(document.body)
+
     return () => {
       observers.forEach((o) => o.disconnect())
+      ro?.disconnect()
+      clearTimeout(refreshTimer)
       ctx.revert()
     }
   }, [])
@@ -112,7 +126,7 @@ export default function Craft() {
             </p>
           )}
 
-          <nav aria-label="Craftsmanship chapters" className="pt-4 border-t border-ivory/15 space-y-2">
+          <nav aria-label="Craftsmanship chapters" className="hidden md:block pt-4 border-t border-ivory/15 space-y-2">
             {CRAFT_PLATES.map((plate) => {
               const isActive = activeId === plate.id
               return (
@@ -141,12 +155,35 @@ export default function Craft() {
           </nav>
         </aside>
 
+        {/* Sticky horizontal chapter bar for mobile viewports */}
+        <div className="md:hidden sticky top-14 sm:top-16 z-30 -mx-5 sm:-mx-8 px-5 sm:px-8 py-2.5 bg-deep/95 backdrop-blur-sm border-y border-ivory/15 flex items-center gap-2 overflow-x-auto">
+          {CRAFT_PLATES.map((plate) => {
+            const isActive = activeId === plate.id
+            return (
+              <button
+                key={plate.id}
+                type="button"
+                onClick={() => scrollToPlate(plate.id)}
+                className={
+                  "shrink-0 px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] border transition-colors whitespace-nowrap " +
+                  (isActive
+                    ? "border-champagne bg-champagne/15 text-ivory"
+                    : "border-ivory/20 text-ivory/55 hover:text-ivory")
+                }
+              >
+                <span className="text-champagne mr-1.5">{plate.num}</span>
+                {plate.label}
+              </button>
+            )
+          })}
+        </div>
+
         <div className="md:col-span-7 space-y-10 md:space-y-16">
           {CRAFT_PLATES.map((plate) => (
             <figure
               key={plate.id}
               id={plate.id}
-              className="group space-y-4 scroll-mt-28"
+              className="group space-y-4 scroll-mt-32 md:scroll-mt-28"
             >
               <div className="relative aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-charcoal">
                 <img

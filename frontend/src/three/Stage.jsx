@@ -179,15 +179,12 @@ function ScrollRig({ k, showCallouts = false, children }) {
     mouse.current.y += (s.pointer.y - mouse.current.y) * 0.05
 
     const isWide = size.width >= 1024
-    const isTablet = size.width >= 640 && size.width < 1024
     const aspect = size.width / Math.max(1, size.height)
 
-    const startX = k === "hero" ? (isWide ? 1.35 : isTablet ? 0.55 : 0) : 0
+    // On mobile/tablet Hero renders below text in its own container, so keep it centered cleanly.
+    const startX = k === "hero" ? (isWide ? 1.35 : 0) : 0
     const targetX = THREE.MathUtils.lerp(startX, 0, Math.min(1, p * 1.6))
-    const targetY =
-      k === "hero" && !isWide
-        ? THREE.MathUtils.lerp(isTablet ? -0.65 : -0.5, 0, Math.min(1, p * 1.5))
-        : 0
+    const targetY = 0
 
     const reduced =
       typeof window !== "undefined" &&
@@ -203,7 +200,7 @@ function ScrollRig({ k, showCallouts = false, children }) {
     const aspectBoost = aspect < 1 ? 1 / Math.max(0.62, aspect) : 1
     let desiredZ
     let desiredY
-    let desiredLookY = k === "hero" && !isWide ? 0.35 : 0.55
+    let desiredLookY = 0.55
 
     if (k === "story") {
       // Choreography: Overview -> Cushion (Leather) -> Shell (Wood) -> Steel Leg -> Full Room

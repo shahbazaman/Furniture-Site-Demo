@@ -38,6 +38,26 @@ export default function Story() {
   const innerRef = useRef()
   const [slideIdx, setSlideIdx] = useState(0)
   const [paused, setPaused] = useState(false)
+  const touchStart = useRef(null)
+
+  const prevSlide = () =>
+    setSlideIdx((i) => (i - 1 + STORY_SLIDES.length) % STORY_SLIDES.length)
+  const nextSlide = () =>
+    setSlideIdx((i) => (i + 1) % STORY_SLIDES.length)
+
+  const onTouchStart = (e) => {
+    touchStart.current = e.touches?.[0]?.clientX ?? null
+  }
+  const onTouchEnd = (e) => {
+    if (touchStart.current === null) return
+    const endX = e.changedTouches?.[0]?.clientX ?? touchStart.current
+    const dx = endX - touchStart.current
+    touchStart.current = null
+    if (Math.abs(dx) > 40) {
+      if (dx < 0) nextSlide()
+      else prevSlide()
+    }
+  }
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -98,9 +118,11 @@ export default function Story() {
 
         <div className="md:col-span-5">
           <div
-            className="relative aspect-[4/5] bg-cream overflow-hidden"
+            className="relative aspect-[4/5] bg-cream overflow-hidden touch-pan-y select-none"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
           >
             {STORY_SLIDES.map((slide, idx) => (
               <img
@@ -118,6 +140,26 @@ export default function Story() {
               />
             ))}
             <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-charcoal/35 to-transparent pointer-events-none" />
+            <button
+              type="button"
+              onClick={prevSlide}
+              aria-label="Previous story slide"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-10 h-9 w-9 rounded-full bg-ivory/80 hover:bg-ivory text-charcoal flex items-center justify-center shadow-sm backdrop-blur-sm transition"
+            >
+              <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next story slide"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 h-9 w-9 rounded-full bg-ivory/80 hover:bg-ivory text-charcoal flex items-center justify-center shadow-sm backdrop-blur-sm transition"
+            >
+              <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
             <div className="absolute bottom-4 right-4 z-10 flex items-center gap-2">
               {STORY_SLIDES.map((s, idx) => (
                 <button
