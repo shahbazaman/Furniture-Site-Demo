@@ -23,17 +23,32 @@ const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
   .map((o) => o.trim())
   .filter(Boolean)
 
-app.use(
+if (process.env.VERCEL_URL) {
+  allowedOrigins.push(`https://${process.env.VERCEL_URL}`)
+}
+if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+  allowedOrigins.push(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
+}
+
+app.use((req, res, next) => {
+  const requestHost = req.headers.host
   cors({
     origin(origin, callback) {
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true)
       }
+      try {
+        if (requestHost && new URL(origin).host === requestHost) {
+          return callback(null, true)
+        }
+      } catch {
+        // ignore malformed Origin header
+      }
       return callback(new Error("Origin not allowed by CORS."))
     },
     credentials: true,
-  })
-)
+  })(req, res, next)
+})
 
 app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"))
 app.use(express.json({ limit: "1mb" }))
