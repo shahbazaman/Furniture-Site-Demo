@@ -43,7 +43,6 @@ export const HERO_MODELS = [
   "/models/office_furniture.glb",
   "/models/furniture_set_sofa_and_2_armchairs.glb",
   "/models/chair.glb",
-  "/models/table.glb",
 ]
 
 export function pickRandomHeroModel() {

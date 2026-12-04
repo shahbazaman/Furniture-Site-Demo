@@ -218,16 +218,6 @@ const PRODUCTS = [
     featured: false,
   },
   {
-    name: "Architectural Dining Table",
-    slug: "architectural-dining-table",
-    categorySlug: "dining-room",
-    description: "Sculpted dining table centrepiece. Dimensions and price available on enquiry.",
-    images: ["/images/jonathan-borba-YdomJdFdbDo-unsplash.jpg"],
-    modelUrl: "/models/table.glb",
-    customizable: false,
-    featured: false,
-  },
-  {
     name: "Classic Banquet Dining Table",
     slug: "classic-banquet-dining-table",
     categorySlug: "dining-room",
