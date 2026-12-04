@@ -1,43 +1,168 @@
+import { useEffect, useRef, useState } from "react"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useSettings } from "../context/SettingsContext"
 
-const CRAFT_TILES = [
-  { label: "Wood textures", img: "/images/aung-myin-thu-EDdHTQcxzAE-unsplash.jpg" },
-  { label: "Upholstery", img: "/images/kevin-shek-kcxZ-YUZ8VE-unsplash.jpg" },
-  { label: "Fabric patterns", img: "/images/lisa-amann-lDAkoo6TpWE-unsplash.jpg" },
-  { label: "Joints & finishes", img: "/images/clay-banks-Y9iAaT2my2I-unsplash.jpg" },
+gsap.registerPlugin(ScrollTrigger)
+
+const CRAFT_PLATES = [
+  {
+    id: "craft-wood",
+    num: "01",
+    label: "Wood textures",
+    img: "/images/aung-myin-thu-EDdHTQcxzAE-unsplash.jpg",
+  },
+  {
+    id: "craft-upholstery",
+    num: "02",
+    label: "Upholstery",
+    img: "/images/kevin-shek-kcxZ-YUZ8VE-unsplash.jpg",
+  },
+  {
+    id: "craft-fabric",
+    num: "03",
+    label: "Fabric patterns",
+    img: "/images/lisa-amann-lDAkoo6TpWE-unsplash.jpg",
+  },
+  {
+    id: "craft-joints",
+    num: "04",
+    label: "Joints & finishes",
+    img: "/images/clay-banks-Y9iAaT2my2I-unsplash.jpg",
+  },
 ]
 
 export default function Craft() {
   const { settings } = useSettings()
+  const sectionRef = useRef()
+  const [activeId, setActiveId] = useState(CRAFT_PLATES[0].id)
+
   const title = settings?.craftsmanship?.title || "BEAUTY IS IN THE DETAILS."
   const subtitle = settings?.craftsmanship?.subtitle
   const body = settings?.craftsmanship?.body
 
+  useEffect(() => {
+    const observers = []
+    CRAFT_PLATES.forEach((plate) => {
+      const el = document.getElementById(plate.id)
+      if (!el) return
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) setActiveId(plate.id)
+          })
+        },
+        { rootMargin: "-35% 0px -45% 0px", threshold: 0 }
+      )
+      obs.observe(el)
+      observers.push(obs)
+    })
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return () => observers.forEach((o) => o.disconnect())
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray(".craft-parallax-img").forEach((img) => {
+        gsap.fromTo(
+          img,
+          { yPercent: -8, scale: 1.12 },
+          {
+            yPercent: 8,
+            scale: 1.12,
+            ease: "none",
+            scrollTrigger: {
+              trigger: img.parentElement,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        )
+      })
+    }, sectionRef)
+
+    return () => {
+      observers.forEach((o) => o.disconnect())
+      ctx.revert()
+    }
+  }, [])
+
+  const scrollToPlate = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "center" })
+  }
+
   return (
-    <section id="craft" className="relative z-20 px-5 sm:px-8 md:px-12 py-16 md:py-24 bg-deep text-ivory">
-      <h2 className="text-3xl sm:text-4xl md:text-6xl uppercase">{title}</h2>
-      {subtitle && <p className="eyebrow text-champagne mt-3">{subtitle}</p>}
-      {body && <p className="mt-5 max-w-2xl text-sm text-ivory/80 leading-relaxed">{body}</p>}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
-        {CRAFT_TILES.map((t) => (
-          <div key={t.label} className="relative aspect-square overflow-hidden bg-charcoal">
-            <img
-              src={t.img}
-              alt={t.label}
-              loading="lazy"
-              className="w-full h-full object-cover opacity-85"
-            />
-            <span className="absolute inset-0 bg-gradient-to-b from-charcoal/45 via-transparent to-transparent" />
-            <span className="absolute top-3 left-3 eyebrow text-ivory">{t.label}</span>
-          </div>
-        ))}
+    <section
+      id="craft"
+      ref={sectionRef}
+      className="relative z-20 px-5 sm:px-8 md:px-12 py-16 md:py-28 bg-deep text-ivory"
+    >
+      <div className="grid md:grid-cols-12 gap-10 md:gap-12 items-start">
+        <aside className="md:col-span-5 md:sticky md:top-28 space-y-6">
+          <p className="eyebrow text-champagne">Material Study</p>
+          <h2 className="text-3xl sm:text-4xl md:text-6xl uppercase leading-[1.05]">{title}</h2>
+          {subtitle && <p className="eyebrow text-champagne">{subtitle}</p>}
+          {body ? (
+            <p className="text-sm text-ivory/80 leading-relaxed max-w-md">{body}</p>
+          ) : (
+            <p className="text-xs text-ivory/60 max-w-md">
+              Craftsmanship copy is editable from the admin dashboard; no manufacturing claims are
+              made until supplied.
+            </p>
+          )}
+
+          <nav aria-label="Craftsmanship chapters" className="pt-4 border-t border-ivory/15 space-y-2">
+            {CRAFT_PLATES.map((plate) => {
+              const isActive = activeId === plate.id
+              return (
+                <button
+                  key={plate.id}
+                  type="button"
+                  onClick={() => scrollToPlate(plate.id)}
+                  className={
+                    "w-full flex items-center justify-between py-2.5 text-left border-b border-ivory/10 transition-colors " +
+                    (isActive ? "text-ivory" : "text-ivory/45 hover:text-ivory/80")
+                  }
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="eyebrow text-champagne">{plate.num}</span>
+                    <span className="serif text-xl sm:text-2xl">{plate.label}</span>
+                  </span>
+                  <span
+                    className={
+                      "h-px transition-all duration-300 bg-champagne " +
+                      (isActive ? "w-8" : "w-0")
+                    }
+                  />
+                </button>
+              )
+            })}
+          </nav>
+        </aside>
+
+        <div className="md:col-span-7 space-y-10 md:space-y-16">
+          {CRAFT_PLATES.map((plate) => (
+            <figure
+              key={plate.id}
+              id={plate.id}
+              className="group space-y-4 scroll-mt-28"
+            >
+              <div className="relative aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-charcoal">
+                <img
+                  src={plate.img}
+                  alt={plate.label}
+                  className="craft-parallax-img w-full h-full object-cover opacity-90 will-change-transform"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-charcoal/50 via-transparent to-transparent pointer-events-none" />
+                <span className="absolute top-4 left-4 eyebrow text-champagne bg-deep/75 backdrop-blur-sm px-3 py-1">
+                  {plate.num} · {plate.label}
+                </span>
+              </div>
+            </figure>
+          ))}
+        </div>
       </div>
-      {!body && (
-        <p className="text-xs text-ivory/60 mt-6">
-          Craftsmanship copy is editable from the admin dashboard; no manufacturing claims are made
-          until supplied.
-        </p>
-      )}
     </section>
   )
 }

@@ -43,8 +43,11 @@ export default function Home() {
       {!ready && <Loader onDone={() => setReady(true)} />}
       <Nav />
       <main>
-        <Hero />
-        <Story />
+        {/* Shared sticky wrapper so Story immediately slides up over sticky Hero */}
+        <div className="relative">
+          <Hero />
+          <Story />
+        </div>
         <Collections />
         <ScrollStory />
         <Configurator />
