@@ -7,7 +7,7 @@ import { useSettings } from "../context/SettingsContext"
 
 const links = [
   ["Home", "/#home"],
-  ["Collections", "/#collections"],
+  ["Collections", "/collections/all"],
   ["Our Story", "/#story"],
   ["Craftsmanship", "/#craft"],
   ["Contact", "/#contact"],

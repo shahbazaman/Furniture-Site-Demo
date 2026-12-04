@@ -66,13 +66,13 @@ export default function Contact() {
     "w-full bg-transparent border-b border-ivory/40 py-3 outline-none focus:border-ivory placeholder:text-ivory/50"
 
   return (
-    <section id="contact" className="relative z-20 px-5 sm:px-8 md:px-12 py-16 md:py-24 bg-burgundy text-ivory grid md:grid-cols-2 gap-10 md:gap-14">
+    <section id="contact" className="relative z-20 px-5 sm:px-8 md:px-12 py-12 md:py-16 bg-burgundy text-ivory grid md:grid-cols-2 gap-8 md:gap-12">
       <div>
-        <h2 className="text-3xl sm:text-4xl md:text-6xl">{heading}</h2>
-        <p className="mt-6 text-ivory/80 max-w-md">{subheading}</p>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl leading-[1.06]">{heading}</h2>
+        <p className="mt-4 text-sm text-ivory/80 max-w-md">{subheading}</p>
 
         {hasContactInfo ? (
-          <div className="mt-10 space-y-3 text-sm text-ivory/80">
+          <div className="mt-6 space-y-2.5 text-sm text-ivory/80">
             {addressText && (
               <p>
                 <span className="eyebrow text-champagne block mb-1">Showroom</span>
@@ -125,14 +125,14 @@ export default function Contact() {
             </div>
           </div>
         ) : (
-          <p className="mt-10 text-sm text-ivory/60">
+          <p className="mt-6 text-xs sm:text-sm text-ivory/60">
             Showroom address, phone, WhatsApp, email, hours and map: not yet supplied. They will
             appear here once added in the admin dashboard.
           </p>
         )}
       </div>
 
-      <form onSubmit={submit} className="space-y-6" aria-label="Enquiry form">
+      <form onSubmit={submit} className="space-y-4" aria-label="Enquiry form">
         <label className="block">
           <span className="sr-only">Name</span>
           <input
@@ -167,7 +167,7 @@ export default function Contact() {
           <span className="sr-only">Message</span>
           <textarea
             required
-            rows={4}
+            rows={3}
             className={inp}
             placeholder="Message"
             value={f.message}

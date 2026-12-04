@@ -19,16 +19,16 @@ export default function Footer() {
   ].filter(([, url]) => Boolean(url && String(url).trim()))
 
   return (
-    <footer className="relative z-20 bg-burgundy text-ivory px-5 sm:px-8 md:px-12 pt-16 md:pt-20 pb-10">
-      <div className="grid md:grid-cols-4 gap-12">
+    <footer className="relative z-20 bg-burgundy text-ivory border-t border-champagne/30 px-5 sm:px-8 md:px-12 pt-10 md:pt-12 pb-8">
+      <div className="grid md:grid-cols-4 gap-8">
         <div className="md:col-span-2">
           <Logo />
-          <p className="eyebrow text-champagne mt-6">{tagline}</p>
-          <p className="mt-6 max-w-sm text-ivory/70 text-sm leading-relaxed">
+          <p className="eyebrow text-champagne mt-3">{tagline}</p>
+          <p className="mt-3 max-w-sm text-ivory/70 text-xs sm:text-sm leading-relaxed">
             Furniture created to become part of your legacy.
           </p>
           {(addressText || settings?.contact?.email || settings?.contact?.phone || whatsappUrl) && (
-            <div className="mt-6 space-y-1.5 text-xs text-ivory/75">
+            <div className="mt-4 space-y-1 text-xs text-ivory/75">
               {addressText && <p>{addressText}</p>}
               {settings?.contact?.phone && <p>{settings.contact.phone}</p>}
               {settings?.contact?.email && <p>{settings.contact.email}</p>}
@@ -49,8 +49,8 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="eyebrow mb-5 text-champagne">Explore</h3>
-          <ul className="space-y-3 text-sm text-ivory/80">
+          <h3 className="eyebrow mb-3 text-champagne">Explore</h3>
+          <ul className="space-y-2 text-xs sm:text-sm text-ivory/80">
             <li><Link to="/collections/all">All Pieces</Link></li>
             <li><Link to="/#collections">Collections</Link></li>
             <li><Link to="/#story">Our Story</Link></li>
@@ -60,15 +60,15 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="eyebrow mb-5 text-champagne">Legal</h3>
-          <ul className="space-y-3 text-sm text-ivory/80">
+          <h3 className="eyebrow mb-3 text-champagne">Legal</h3>
+          <ul className="space-y-2 text-xs sm:text-sm text-ivory/80">
             <li><Link to="/privacy">Privacy Policy</Link></li>
             <li><Link to="/terms">Terms &amp; Conditions</Link></li>
           </ul>
           {socialLinks.length > 0 && (
-            <div className="mt-8">
-              <h4 className="eyebrow mb-3 text-champagne">Follow</h4>
-              <ul className="space-y-2 text-sm text-ivory/80">
+            <div className="mt-5">
+              <h4 className="eyebrow mb-2 text-champagne">Follow</h4>
+              <ul className="space-y-1.5 text-xs sm:text-sm text-ivory/80">
                 {socialLinks.map(([label, url]) => (
                   <li key={label}>
                     <a href={url} target="_blank" rel="noreferrer" className="hover:underline">
@@ -82,7 +82,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className="mt-16 text-xs text-ivory/50">
+      <p className="mt-8 pt-6 border-t border-ivory/10 text-xs text-ivory/50">
         © {new Date().getFullYear()} {brandName}. All rights reserved.
       </p>
     </footer>
