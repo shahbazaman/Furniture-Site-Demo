@@ -122,6 +122,7 @@ function Room() {
 export function ScrollStage({
   k = "hero",
   room = false,
+  modelUrl = MODEL_URL,
   fabricId = "velvet",
   colourId = "burgundy",
   woodId = "walnut",
@@ -147,7 +148,7 @@ export function ScrollStage({
       <CanvasErrorBoundary>
         <Suspense fallback={null}>
           <ScrollRig k={k}>
-            <Sofa fabric={fabric} colour={colour} wood={wood} />
+            <Sofa modelUrl={modelUrl} fabric={fabric} colour={colour} wood={wood} />
           </ScrollRig>
         </Suspense>
       </CanvasErrorBoundary>

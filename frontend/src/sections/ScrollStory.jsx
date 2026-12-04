@@ -14,7 +14,7 @@ export default function ScrollStory() {
   }, [])
   return (
     <section ref={ref} className="relative h-screen bg-ivory overflow-hidden" aria-label="Scroll story">
-      <div className="absolute inset-0" aria-hidden="true">{canWebGL() ? <Suspense fallback={null}><ScrollStage k="story" room fabricId="linen" colourId="beige" woodId="oak" /></Suspense> : <div className="ph w-full h-full" />}</div>
+      <div className="absolute inset-0" aria-hidden="true">{canWebGL() ? <Suspense fallback={null}><ScrollStage k="story" room modelUrl="/models/mid_century_lounge_chair_1k.glb" fabricId="linen" colourId="beige" woodId="oak" /></Suspense> : <div className="ph w-full h-full" />}</div>
       <div className="relative z-10 px-6 md:px-12 pt-28 pointer-events-none"><p className="eyebrow text-walnut">The Journey</p><h2 className="text-4xl md:text-5xl mt-2">From object to home.</h2><p ref={label} className="eyebrow text-burgundy mt-6">Appears</p></div>
     </section>
   )

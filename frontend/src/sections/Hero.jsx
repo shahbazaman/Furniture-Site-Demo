@@ -14,7 +14,7 @@ export default function Hero() {
   return (
     <section id="home" ref={ref} className="relative h-screen bg-ivory overflow-hidden">
       <div className="absolute inset-0" aria-hidden="true">
-        {canWebGL() ? <Suspense fallback={null}><ScrollStage k="hero" /></Suspense> : <div className="ph w-full h-full" />}
+        {canWebGL() ? <Suspense fallback={null}><ScrollStage k="hero" modelUrl="/models/SheenWoodLeatherSofa.glb" /></Suspense> : <div className="ph w-full h-full" />}
       </div>
       <div ref={text} className="relative z-10 h-full flex flex-col justify-between px-6 md:px-12 pt-32 pb-10 pointer-events-none">
         <div className="max-w-xl">

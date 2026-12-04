@@ -49,7 +49,8 @@ function GlbSofa({ modelUrl, fabric, colour, wood }) {
 
     const maxDim = Math.max(size.x, size.y, size.z)
     if (maxDim > 0 && Number.isFinite(maxDim)) {
-      const scale = 2.85 / maxDim
+      const horizMax = Math.max(size.x, size.z, 0.001)
+      const scale = Math.min(2.8 / horizMax, 1.85 / (size.y || 1))
       copy.scale.setScalar(scale)
       copy.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale)
     }
