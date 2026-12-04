@@ -38,7 +38,7 @@ export default function ScrollStory() {
     const st = ScrollTrigger.create({
       trigger: ref.current,
       start: "top top",
-      end: "+=280%",
+      end: "+=115%",
       pin: true,
       scrub: true,
       onUpdate: (s) => {

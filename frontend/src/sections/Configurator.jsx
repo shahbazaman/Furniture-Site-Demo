@@ -6,7 +6,7 @@ import { usingPlaceholder } from "../three/Sofa"
 import { setEnquiry } from "../context/enquiry"
 import { productService } from "../services/productService"
 import { useSettings } from "../context/SettingsContext"
-import { formatPrice, formatStockStatus } from "../utils/format"
+import { formatPrice, formatStockStatus, getDisplayPrice } from "../utils/format"
 import { buildWhatsAppUrl } from "../utils/whatsapp"
 
 const ConfigStage = lazy(() => import("../three/Stage").then((m) => ({ default: m.ConfigStage })))
@@ -53,7 +53,7 @@ export default function Configurator() {
   const selectedWood = woodFinishes.find((x) => x.id === woodId) || woodFinishes[0]
   const modelUrl = product?.modelUrl || MODEL_URL
   const title = product?.name || "NAUME Signature Sofa"
-  const priceLabel = formatPrice(product?.price)
+  const priceLabel = formatPrice(getDisplayPrice(product))
 
   useEffect(() => {
     let active = true
@@ -112,10 +112,10 @@ export default function Configurator() {
   )
 
   return (
-    <section id="configurator" className="relative z-20 px-5 sm:px-8 md:px-12 py-16 md:py-24 bg-cream">
+    <section id="configurator" className="relative z-20 px-5 sm:px-8 md:px-12 py-10 md:py-14 bg-cream">
       <p className="eyebrow text-walnut">Configurator</p>
-      <div className="flex flex-wrap items-baseline justify-between gap-4 mt-2 mb-8 md:mb-10">
-        <h2 className="text-3xl sm:text-4xl md:text-6xl">{title}</h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-4 mt-1.5 mb-5 md:mb-6">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl">{title}</h2>
         {product?.slug && (
           <Link to={`/products/${product.slug}`} className="eyebrow text-burgundy hover:underline">
             View full product page
@@ -123,9 +123,9 @@ export default function Configurator() {
         )}
       </div>
 
-      <div className="grid lg:grid-cols-5 gap-8 lg:gap-10">
+      <div className="grid lg:grid-cols-5 gap-6 lg:gap-8 items-center">
         <div className="lg:col-span-3">
-          <div className="relative h-[44vh] sm:h-[55vh] lg:h-[70vh] bg-ivory">
+          <div className="relative h-[36vh] sm:h-[46vh] lg:h-[52vh] bg-ivory border border-[#E6DFD5]">
             {canWebGL() ? (
               <Suspense fallback={null}>
                 <ConfigStage
@@ -145,7 +145,7 @@ export default function Configurator() {
               </span>
             )}
           </div>
-          <div className="flex flex-wrap gap-2 sm:gap-3 mt-4 text-xs">
+          <div className="flex flex-wrap gap-2 sm:gap-3 mt-3 text-xs">
             {["front", "side", "rear", "reset"].map((n) => (
               <button
                 key={n}
@@ -157,10 +157,10 @@ export default function Configurator() {
               </button>
             ))}
           </div>
-          <p className="text-xs text-warm mt-3">Drag to rotate, scroll or pinch to zoom.</p>
+          <p className="text-xs text-warm mt-2">Drag to rotate, scroll or pinch to zoom.</p>
         </div>
 
-        <div className="lg:col-span-2 space-y-8">
+        <div className="lg:col-span-2 space-y-5">
           <div>
             <h3 className="eyebrow mb-3">Upholstery</h3>
             <Sw items={materials} val={selectedFabric?.id} set={setF} />

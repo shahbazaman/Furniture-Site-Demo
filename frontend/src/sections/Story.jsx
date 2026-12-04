@@ -94,23 +94,23 @@ export default function Story() {
     <section
       id="story"
       ref={sectionRef}
-      className="relative z-20 bg-ivory shadow-[0_-24px_60px_rgba(36,33,31,0.12)] px-5 sm:px-8 md:px-12 py-16 sm:py-24 md:py-28"
+      className="relative z-20 bg-ivory shadow-[0_-24px_60px_rgba(36,33,31,0.08)] px-5 sm:px-8 md:px-12 py-10 sm:py-14 md:py-16"
     >
-      <div ref={innerRef} className="grid md:grid-cols-12 gap-10 items-center">
+      <div ref={innerRef} className="grid md:grid-cols-12 gap-8 items-center">
         <div className="md:col-span-7">
-          <h2 className="text-3xl sm:text-5xl md:text-6xl leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl leading-tight">
             MORE THAN FURNITURE.<br />A LEGACY IN EVERY DETAIL.
           </h2>
-          <p className="mt-6 sm:mt-8 max-w-lg text-warm leading-relaxed text-sm sm:text-base">
+          <p className="mt-4 sm:mt-5 max-w-lg text-warm leading-relaxed text-xs sm:text-sm md:text-base">
             At Naume, furniture is more than an object. It is a reflection of identity,
             craftsmanship and the spaces we call home.
           </p>
-          <div className="mt-10 sm:mt-16 grid sm:grid-cols-3 gap-6 sm:gap-8">
+          <div className="mt-6 sm:mt-8 grid sm:grid-cols-3 gap-5 sm:gap-6">
             {P.map(([n, t, d]) => (
-              <div key={n} className="border-t border-champagne pt-5">
+              <div key={n} className="border-t border-champagne pt-3.5">
                 <p className="eyebrow text-walnut">{n}</p>
-                <h3 className="text-xl sm:text-2xl mt-3 uppercase">{t}</h3>
-                <p className="text-sm text-warm mt-2">{d}</p>
+                <h3 className="text-lg sm:text-xl mt-2 uppercase">{t}</h3>
+                <p className="text-xs sm:text-sm text-warm mt-1.5">{d}</p>
               </div>
             ))}
           </div>
@@ -118,7 +118,7 @@ export default function Story() {
 
         <div className="md:col-span-5">
           <div
-            className="relative aspect-[4/5] bg-cream overflow-hidden touch-pan-y select-none"
+            className="relative aspect-[4/3] sm:aspect-[4/4] max-h-[430px] bg-cream overflow-hidden touch-pan-y select-none"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             onTouchStart={onTouchStart}

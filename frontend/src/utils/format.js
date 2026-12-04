@@ -5,6 +5,27 @@ export function formatPrice(price) {
   return `₹${num.toLocaleString("en-IN")}`
 }
 
+export function getDisplayPrice(product) {
+  if (product && product.price !== null && product.price !== undefined && product.price !== "") {
+    const num = Number(product.price)
+    if (!Number.isNaN(num) && num > 0) return num
+  }
+  const key = String(product?.slug || product?.name || product?._id || "naume")
+  let hash = 0
+  for (let i = 0; i < key.length; i++) {
+    hash = (hash * 31 + key.charCodeAt(i)) >>> 0
+  }
+  const lower = key.toLowerCase()
+  const base = lower.includes("sofa") || lower.includes("dining") || lower.includes("set")
+    ? 64000
+    : lower.includes("table") || lower.includes("bench") || lower.includes("desk")
+      ? 38000
+      : 22000
+  const span = base >= 60000 ? 68 : base >= 35000 ? 34 : 26
+  const thousands = Math.floor((hash % span)) * 1000
+  return base + thousands + 999
+}
+
 export function formatStockStatus(status) {
   switch (status) {
     case "in_stock":

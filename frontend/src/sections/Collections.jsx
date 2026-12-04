@@ -1,21 +1,21 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { categoryService } from "../services/categoryService"
 
 const FALLBACK_CATEGORIES = [
-  { name: "Living Room", slug: "living-room", span: "md:col-span-7", coverImage: "/images/jean-philippe-delberghe-FWDHciBr55Q-unsplash.jpg" },
-  { name: "Bedroom", slug: "bedroom", span: "md:col-span-5", coverImage: "/images/urban-vintage-jWK-1PJMFeM-unsplash.jpg" },
-  { name: "Dining Room", slug: "dining-room", span: "md:col-span-5", coverImage: "/images/jonathan-borba-YdomJdFdbDo-unsplash.jpg" },
-  { name: "Office Furniture", slug: "office-furniture", span: "md:col-span-7", coverImage: "/images/scopic-ltd-NLlWwR4d3qU-unsplash.jpg" },
-  { name: "Sofas & Lounge Chairs", slug: "sofas-and-lounge-chairs", span: "md:col-span-7", coverImage: "/images/ambo-ampeng-KEGGJPKxcSc-unsplash.jpg" },
-  { name: "Custom Furniture", slug: "custom-furniture", span: "md:col-span-5", coverImage: "/images/hadi-yazdi-aznaveh-FoTZazW3WxY-unsplash.jpg" },
+  { name: "Living Room", slug: "living-room", coverImage: "/images/jean-philippe-delberghe-FWDHciBr55Q-unsplash.jpg" },
+  { name: "Bedroom", slug: "bedroom", coverImage: "/images/urban-vintage-jWK-1PJMFeM-unsplash.jpg" },
+  { name: "Dining Room", slug: "dining-room", coverImage: "/images/jonathan-borba-YdomJdFdbDo-unsplash.jpg" },
+  { name: "Office Furniture", slug: "office-furniture", coverImage: "/images/scopic-ltd-NLlWwR4d3qU-unsplash.jpg" },
+  { name: "Sofas & Lounge Chairs", slug: "sofas-and-lounge-chairs", coverImage: "/images/ambo-ampeng-KEGGJPKxcSc-unsplash.jpg" },
+  { name: "Custom Furniture", slug: "custom-furniture", coverImage: "/images/hadi-yazdi-aznaveh-FoTZazW3WxY-unsplash.jpg" },
 ]
-
-const SPANS = ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7", "md:col-span-7", "md:col-span-5"]
 
 export default function Collections() {
   const [items, setItems] = useState(FALLBACK_CATEGORIES)
   const [live, setLive] = useState(false)
+  const trackRef = useRef()
 
   useEffect(() => {
     let active = true
@@ -23,12 +23,7 @@ export default function Collections() {
       .list()
       .then((cats) => {
         if (!active || !cats.length) return
-        setItems(
-          cats.map((c, idx) => ({
-            ...c,
-            span: SPANS[idx % SPANS.length],
-          }))
-        )
+        setItems(cats)
         setLive(true)
       })
       .catch(() => {})
@@ -37,37 +32,74 @@ export default function Collections() {
     }
   }, [])
 
+  const scrollTrack = (dir) => {
+    const el = trackRef.current
+    if (!el) return
+    el.scrollBy({ left: dir * Math.max(260, el.clientWidth * 0.72), behavior: "smooth" })
+  }
+
   return (
-    <section id="collections" className="relative z-20 bg-cream px-5 sm:px-8 md:px-12 py-16 md:py-24">
-      <p className="eyebrow text-walnut">Signature Collections</p>
-      <h2 className="text-3xl sm:text-4xl md:text-6xl mt-3 mb-8 md:mb-12">Spaces, composed.</h2>
-      <div className="grid md:grid-cols-12 gap-5">
-        {items.map((c, idx) => (
-          <Link
-            key={c._id || c.slug}
-            to={`/collections/${c.slug}`}
-            className={"group relative block overflow-hidden aspect-[4/3] " + (c.span || SPANS[idx % SPANS.length])}
-          >
-            {c.coverImage ? (
-              <img
-                src={c.coverImage}
-                alt={c.name}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-            ) : (
-              <div className="ph absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
-            )}
-            <span className="absolute inset-0 bg-gradient-to-t from-charcoal/35 via-transparent to-transparent" />
-            <span className="absolute left-6 bottom-8 serif text-3xl text-ivory drop-shadow-sm">
-              {c.name}
-            </span>
-          </Link>
-        ))}
+    <section
+      id="collections"
+      className="relative z-20 bg-ivory border-t border-[#ECE6DD] px-5 sm:px-8 md:px-12 py-10 md:py-14"
+    >
+      <div className="text-center mb-6 md:mb-8">
+        <p className="eyebrow text-walnut">Spaces, composed</p>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl mt-1.5">Explore Categories</h2>
       </div>
+
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => scrollTrack(-1)}
+          aria-label="Scroll categories left"
+          className="hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-ivory/95 hover:bg-ivory text-charcoal shadow-md border border-[#E5DDD2] items-center justify-center transition"
+        >
+          <ChevronLeft size={18} />
+        </button>
+
+        <div
+          ref={trackRef}
+          className="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {items.map((c) => (
+            <Link
+              key={c._id || c.slug}
+              to={`/collections/${c.slug}`}
+              className="group shrink-0 snap-start w-[66%] sm:w-[44%] md:w-[31%] lg:w-[23.8%] flex flex-col overflow-hidden bg-cream border border-[#ECE6DD]"
+            >
+              <div className="relative aspect-[3/4] overflow-hidden bg-cream">
+                {c.coverImage ? (
+                  <img
+                    src={c.coverImage}
+                    alt={c.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="ph w-full h-full transition-transform duration-700 group-hover:scale-105" />
+                )}
+              </div>
+              <span className="bg-burgundy text-ivory text-center py-2.5 px-2 text-[10px] sm:text-[11px] font-medium tracking-[0.22em] uppercase truncate">
+                {c.name}
+              </span>
+            </Link>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => scrollTrack(1)}
+          aria-label="Scroll categories right"
+          className="hidden sm:flex absolute right-2 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-ivory/95 hover:bg-ivory text-charcoal shadow-md border border-[#E5DDD2] items-center justify-center transition"
+        >
+          <ChevronRight size={18} />
+        </button>
+      </div>
+
       {!live && (
-        <p className="text-xs text-warm mt-6">
+        <p className="text-xs text-warm text-center mt-5">
           Showing default collections — connect backend to manage categories dynamically.
         </p>
       )}

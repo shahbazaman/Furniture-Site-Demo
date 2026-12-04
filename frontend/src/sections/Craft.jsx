@@ -110,7 +110,7 @@ export default function Craft() {
     <section
       id="craft"
       ref={sectionRef}
-      className="relative z-20 px-5 sm:px-8 md:px-12 py-16 md:py-28 bg-deep text-ivory"
+      className="relative z-20 px-5 sm:px-8 md:px-12 py-16 md:py-24 bg-deep text-ivory"
     >
       <div className="grid md:grid-cols-12 gap-10 md:gap-12 items-start">
         <aside className="md:col-span-5 md:sticky md:top-28 space-y-6">
