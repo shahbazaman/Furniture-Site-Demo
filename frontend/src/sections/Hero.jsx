@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, lazy, Suspense } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { ArrowRight, ChevronDown } from "lucide-react"
 import { scrollState, canWebGL } from "../three/store"
 import { pickRandomHeroModel } from "../three/config"
 
@@ -79,15 +80,20 @@ export default function Hero() {
             Where timeless craftsmanship meets contemporary living. Discover furniture created to
             become part of your legacy.
           </p>
-          <div className="mt-4 sm:mt-8 flex flex-wrap gap-3 sm:gap-4 pointer-events-auto">
-            <a href="#collections" className="btn btn-solid !px-5 !py-3 sm:!px-8 sm:!py-4">
-              Explore Collection
+          <div className="mt-4 sm:mt-6 md:mt-8 flex flex-col w-full max-w-[320px] md:max-w-none md:flex-row flex-wrap gap-3 md:gap-4 pointer-events-auto">
+            <a
+              href="#collections"
+              className="btn btn-solid !flex items-center justify-between whitespace-nowrap md:!inline-flex md:justify-center w-full md:w-auto rounded-md md:rounded-none !px-5 !py-3.5 md:!px-8 md:!py-4"
+            >
+              <span>Explore Collection</span>
+              <ArrowRight size={16} className="md:hidden shrink-0 ml-3" />
             </a>
             <a
               href="#story"
-              className="btn btn-line bg-ivory/80 backdrop-blur-sm !px-5 !py-3 sm:!px-8 sm:!py-4"
+              className="btn btn-line bg-ivory/95 md:bg-ivory/80 backdrop-blur-sm border-charcoal/40 md:border-current !flex items-center justify-between whitespace-nowrap md:!inline-flex md:justify-center w-full md:w-auto rounded-md md:rounded-none !px-5 !py-3.5 md:!px-8 md:!py-4"
             >
-              Discover Our Story
+              <span>Discover Our Story</span>
+              <ArrowRight size={16} className="md:hidden shrink-0 ml-3" />
             </a>
           </div>
         </div>
@@ -106,9 +112,10 @@ export default function Hero() {
           <div className="ph w-full h-full" />
         )}
       </div>
-      <p className="lg:hidden relative z-10 shrink-0 text-center pb-3 eyebrow text-warm bg-ivory/80">
-        Scroll to explore
-      </p>
+      <div className="lg:hidden relative z-10 shrink-0 flex flex-col items-center gap-1 pb-20 md:pb-3 eyebrow text-warm bg-ivory/80">
+        <span>Scroll to explore</span>
+        <ChevronDown size={14} className="md:hidden text-warm" />
+      </div>
     </section>
   )
 }

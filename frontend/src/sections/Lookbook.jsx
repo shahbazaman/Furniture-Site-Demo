@@ -60,7 +60,17 @@ const FALLBACK_PIECES = [
 export default function Lookbook() {
   const [idx, setIdx] = useState(0)
   const [pieces, setPieces] = useState(FALLBACK_PIECES)
+  const [paused, setPaused] = useState(false)
   const touchStart = useRef(null)
+
+  useEffect(() => {
+    if (paused) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const timer = setInterval(() => {
+      setIdx((i) => (i + 1) % LOOKBOOK_ITEMS.length)
+    }, 4200)
+    return () => clearInterval(timer)
+  }, [paused])
 
   useEffect(() => {
     let active = true
@@ -102,8 +112,16 @@ export default function Lookbook() {
       <div className="grid lg:grid-cols-12 gap-6 items-stretch">
         <div
           className="lg:col-span-7 relative overflow-hidden bg-cream aspect-[4/3] sm:aspect-[16/11] touch-pan-y select-none border border-[#ECE6DD]"
-          onTouchStart={onTouchStart}
-          onTouchEnd={onTouchEnd}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onTouchStart={(e) => {
+            setPaused(true)
+            onTouchStart(e)
+          }}
+          onTouchEnd={(e) => {
+            onTouchEnd(e)
+            setPaused(false)
+          }}
         >
           {LOOKBOOK_ITEMS.map((item, i) => (
             <img

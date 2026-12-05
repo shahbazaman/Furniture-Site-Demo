@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { categoryService } from "../services/categoryService"
+import { useAutoCarousel } from "../hooks/useAutoCarousel"
 
 const FALLBACK_CATEGORIES = [
   { name: "Living Room", slug: "living-room", coverImage: "/images/jean-philippe-delberghe-FWDHciBr55Q-unsplash.jpg" },
@@ -16,6 +17,7 @@ export default function Collections() {
   const [items, setItems] = useState(FALLBACK_CATEGORIES)
   const [live, setLive] = useState(false)
   const trackRef = useRef()
+  const pauseHandlers = useAutoCarousel(trackRef, { intervalMs: 3600, gap: 16 })
 
   useEffect(() => {
     let active = true
@@ -35,7 +37,10 @@ export default function Collections() {
   const scrollTrack = (dir) => {
     const el = trackRef.current
     if (!el) return
-    el.scrollBy({ left: dir * Math.max(260, el.clientWidth * 0.72), behavior: "smooth" })
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 768
+    const cardWidth = el.firstElementChild?.getBoundingClientRect().width
+    const step = isMobile && cardWidth ? cardWidth + 12 : Math.max(260, el.clientWidth * 0.72)
+    el.scrollBy({ left: dir * step, behavior: "smooth" })
   }
 
   return (
@@ -48,12 +53,12 @@ export default function Collections() {
         <h2 className="text-3xl sm:text-4xl md:text-5xl mt-1.5">Explore Categories</h2>
       </div>
 
-      <div className="relative">
+      <div className="relative" {...pauseHandlers}>
         <button
           type="button"
           onClick={() => scrollTrack(-1)}
           aria-label="Scroll categories left"
-          className="hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-ivory/95 hover:bg-ivory text-charcoal shadow-md border border-[#E5DDD2] items-center justify-center transition"
+          className="flex absolute left-1.5 md:left-2 top-1/2 -translate-y-1/2 z-10 h-9 w-9 md:h-10 md:w-10 rounded-full bg-ivory/95 hover:bg-ivory text-charcoal shadow-md border border-[#E5DDD2] items-center justify-center transition"
         >
           <ChevronLeft size={18} />
         </button>
@@ -92,7 +97,7 @@ export default function Collections() {
           type="button"
           onClick={() => scrollTrack(1)}
           aria-label="Scroll categories right"
-          className="hidden sm:flex absolute right-2 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-ivory/95 hover:bg-ivory text-charcoal shadow-md border border-[#E5DDD2] items-center justify-center transition"
+          className="flex absolute right-1.5 md:right-2 top-1/2 -translate-y-1/2 z-10 h-9 w-9 md:h-10 md:w-10 rounded-full bg-ivory/95 hover:bg-ivory text-charcoal shadow-md border border-[#E5DDD2] items-center justify-center transition"
         >
           <ChevronRight size={18} />
         </button>

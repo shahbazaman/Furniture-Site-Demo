@@ -65,7 +65,7 @@ export default function Nav() {
           : "bg-ivory/90 backdrop-blur-sm border-[#EAE2D6]")
       }
     >
-      <nav aria-label="Main" className="flex items-center justify-between px-5 sm:px-8 md:px-12 h-16 sm:h-20">
+      <nav aria-label="Main" className="flex items-center justify-center md:justify-between px-5 sm:px-8 md:px-12 h-16 sm:h-20">
         <Link to="/" onClick={(e) => handleNavClick(e, "/#home")}>
           <Logo light={false} />
         </Link>
@@ -82,7 +82,7 @@ export default function Nav() {
             </li>
           ))}
         </ul>
-        <div className={"flex items-center gap-2.5 sm:gap-3 " + ink}>
+        <div className={"hidden md:flex items-center gap-2.5 sm:gap-3 " + ink}>
           <button
             type="button"
             aria-label="Search products"

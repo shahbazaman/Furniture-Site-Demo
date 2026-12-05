@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from "react"
 import { Route, Routes, useLocation } from "react-router-dom"
+import MobileBottomBar from "./components/MobileBottomBar"
 import { AuthProvider } from "./context/AuthContext"
 import { SettingsProvider } from "./context/SettingsContext"
 import { WishlistProvider } from "./context/WishlistContext"
@@ -53,6 +54,7 @@ export default function App() {
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
+            <MobileBottomBar />
           </CartProvider>
         </WishlistProvider>
       </SettingsProvider>

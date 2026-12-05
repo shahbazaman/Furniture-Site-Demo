@@ -19,6 +19,7 @@ import ProductCard from "../components/ProductCard"
 import ModelViewer from "../three/ModelViewer"
 import { productService } from "../services/productService"
 import { testimonialService } from "../services/testimonialService"
+import { useAutoCarousel } from "../hooks/useAutoCarousel"
 import { useSettings } from "../context/SettingsContext"
 import { useWishlist } from "../context/WishlistContext"
 import { useCart } from "../context/CartContext"
@@ -55,6 +56,11 @@ export default function ProductPage() {
   const [reviews, setReviews] = useState([])
   const [addedNotice, setAddedNotice] = useState(false)
   const relatedRef = useRef()
+  const relatedPause = useAutoCarousel(relatedRef, {
+    intervalMs: 4200,
+    gap: 20,
+    enabled: related.length > 1,
+  })
 
   const togglePanel = (key) => setOpenPanels((prev) => ({ ...prev, [key]: !prev[key] }))
 
@@ -739,6 +745,7 @@ export default function ProductPage() {
               </div>
               <div
                 ref={relatedRef}
+                {...relatedPause}
                 className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
                 {related.map((item) => (
